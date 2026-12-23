@@ -6,252 +6,171 @@
 <title>Grace City Christmas Quiz</title>
 <style>
 :root{
-  --bg:#0c1220;
-  --bg2:#131c30;
-  --panel:#18233a;
-  --panel2:#1f2c47;
-  --panel3:#243356;
-  --gold:#e7b53b;
-  --gold-soft:#f3d98a;
-  --red:#c8402f;
-  --cream:#f6f1e4;
-  --muted:#9fb0cc;
-  --line:#3a4e78;
-  --good:#3fae6a;
+  --bg:#08170f;
+  --bg2:#0d2116;
+  --panel:#12301f;
+  --panel2:#17402a;
+  --panel3:#1e5134;
+  --gold:#f2c14e;
+  --gold-soft:#ffe6a8;
+  --red:#b52a22;
+  --red-deep:#7e1a14;
+  --cream:#fbf6e8;
+  --muted:#a7c4b0;
+  --line:#2f5d40;
+  --good:#4fbf82;
 }
 *{box-sizing:border-box;}
 html,body{height:100%;}
 body{
   margin:0;
-  background:radial-gradient(1200px 760px at 50% -12%, #1b2946 0%, var(--bg) 62%);
+  background:radial-gradient(1200px 780px at 50% -12%, #1c4a30 0%, #0e2518 55%, var(--bg) 100%);
   color:var(--cream);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
   overflow:hidden;
 }
 button{font-family:inherit;cursor:pointer;}
-.screen{position:fixed;inset:0;display:none;flex-direction:column;}
+
+/* snow overlay */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;}
+#snow i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;opacity:.45;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-12px) translateX(0);}100%{transform:translateY(108vh) translateX(var(--drift,0px));}}
+
+.screen{position:fixed;inset:0;display:none;flex-direction:column;z-index:1;}
 .screen.active{display:flex;}
 
-/* ---------- Setup ---------- */
+/* ---------- shared ---------- */
+.star-row{color:var(--gold);letter-spacing:.5em;font-size:20px;margin-bottom:10px;text-shadow:0 0 14px rgba(242,193,78,.55);}
+.primary-btn{
+  background:linear-gradient(180deg,#f7cf67,#e3a92c);
+  color:#231a06;border:none;
+  font-size:22px;font-weight:800;padding:18px 40px;border-radius:14px;
+  box-shadow:0 10px 24px rgba(242,193,78,.28);transition:.15s;
+}
+.primary-btn:hover{transform:translateY(-1px);}
+.ghost-btn{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  font-size:15px;font-weight:600;padding:15px 22px;border-radius:12px;
+}
+.ghost-btn:hover{border-color:var(--gold);color:var(--cream);}
+.back-btn{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:10px 16px;border-radius:10px;
+}
+.back-btn:hover{border-color:var(--gold);color:var(--cream);}
+
+/* ---------- HOME ---------- */
+#home{align-items:center;justify-content:center;padding:26px;overflow:auto;}
+.home-wrap{width:min(1040px,100%);text-align:center;}
+.home-wrap .star-row{font-size:26px;}
+.home-wrap h1{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(34px,5.2vw,64px);line-height:1.02;margin:0 0 8px;
+  color:var(--gold);
+  text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 26px rgba(242,193,78,.35);
+}
+.home-wrap p.sub{color:var(--muted);font-size:clamp(14px,1.7vw,19px);line-height:1.5;margin:0 auto 30px;max-width:620px;}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;}
+@media(max-width:720px){.mode-grid{grid-template-columns:1fr;}}
+.mode-card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:20px;
+  padding:30px 30px 28px;text-align:left;color:var(--cream);
+  transition:.15s;position:relative;overflow:hidden;
+}
+.mode-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.4);}
+.mode-card .mc-star{color:var(--gold);font-size:20px;letter-spacing:.25em;margin-bottom:10px;}
+.mode-card h2{font-family:Georgia,serif;font-size:clamp(24px,2.6vw,34px);margin:0 0 8px;color:var(--gold-soft);}
+.mode-card p{font-size:clamp(14px,1.5vw,17px);line-height:1.5;color:var(--cream);margin:0 0 14px;}
+.mode-card .mc-meta{color:var(--muted);font-size:13px;letter-spacing:.04em;margin:0;}
+
+/* ---------- SETUP ---------- */
 #setup{align-items:center;justify-content:center;padding:28px;overflow:auto;}
 .setup-card{
   width:min(820px,100%);
   background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:38px 44px 40px;
-  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  border:1px solid var(--line);border-radius:22px;
+  padding:34px 44px 38px;box-shadow:0 30px 80px rgba(0,0,0,.55);
 }
-.star-row{color:var(--gold);letter-spacing:.6em;font-size:20px;margin-bottom:10px;}
-.setup-card h1{
-  font-family:Georgia,'Times New Roman',serif;
-  font-size:clamp(30px,4.4vw,52px);
-  line-height:1.04;
-  margin:0 0 6px;
-  color:var(--cream);
-}
-.setup-card h1 .accent{color:var(--gold);}
-.setup-sub{color:var(--muted);font-size:clamp(14px,1.6vw,18px);margin:0 0 26px;line-height:1.5;}
+.setup-card h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,46px);line-height:1.04;margin:0 0 6px;color:var(--gold);text-shadow:0 0 22px rgba(242,193,78,.3);}
+.setup-sub{color:var(--muted);font-size:clamp(14px,1.6vw,18px);margin:0 0 24px;line-height:1.5;}
 .field-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700;}
 .team-count{display:flex;gap:10px;margin-bottom:22px;}
-.count-btn{
-  flex:1;
-  background:var(--panel3);
-  border:1px solid var(--line);
-  color:var(--cream);
-  font-size:20px;
-  font-weight:700;
-  padding:14px 0;
-  border-radius:12px;
-  transition:.15s;
-}
+.count-btn{flex:1;background:var(--panel3);border:1px solid var(--line);color:var(--cream);font-size:20px;font-weight:700;padding:14px 0;border-radius:12px;transition:.15s;}
 .count-btn:hover{border-color:var(--gold);}
 .count-btn.sel{background:var(--gold);color:#20180a;border-color:var(--gold);}
 #teamInputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
 #teamInputs.three{grid-template-columns:1fr 1fr 1fr;}
 #teamInputs.four{grid-template-columns:1fr 1fr 1fr 1fr;}
-.team-input{
-  background:var(--bg2);
-  border:1px solid var(--line);
-  color:var(--cream);
-  font-size:17px;
-  padding:13px 15px;
-  border-radius:11px;
-  width:100%;
-}
+.team-input{background:var(--bg2);border:1px solid var(--line);color:var(--cream);font-size:17px;padding:13px 15px;border-radius:11px;width:100%;}
 .team-input:focus{outline:none;border-color:var(--gold);}
 .row-opts{display:flex;align-items:center;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
 .toggle{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--cream);cursor:pointer;user-select:none;}
 .toggle input{width:20px;height:20px;accent-color:var(--gold);cursor:pointer;}
 .setup-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
-.primary-btn{
-  background:linear-gradient(180deg,#f2c14e,#e0a72e);
-  color:#241a06;
-  border:none;
-  font-size:22px;
-  font-weight:800;
-  padding:18px 40px;
-  border-radius:14px;
-  box-shadow:0 10px 24px rgba(231,181,59,.28);
-  transition:.15s;
-}
-.primary-btn:hover{transform:translateY(-1px);}
-.ghost-btn{
-  background:transparent;
-  border:1px solid var(--line);
-  color:var(--muted);
-  font-size:15px;
-  font-weight:600;
-  padding:15px 22px;
-  border-radius:12px;
-}
-.ghost-btn:hover{border-color:var(--gold);color:var(--cream);}
 .host-hint{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6;}
 .host-hint b{color:var(--gold-soft);font-weight:700;}
 
-/* ---------- Board ---------- */
+/* ---------- BOARD ---------- */
 #board{padding:16px 20px 14px;gap:12px;height:100%;}
 .board-top{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;gap:16px;}
-.board-title{
-  font-family:Georgia,'Times New Roman',serif;
-  font-size:clamp(18px,2.1vw,30px);
-  color:var(--gold);
-  letter-spacing:.02em;
-  display:flex;align-items:center;gap:12px;
-}
+.board-title{font-family:Georgia,serif;font-size:clamp(18px,2.1vw,30px);color:var(--gold);letter-spacing:.02em;display:flex;align-items:center;gap:12px;text-shadow:0 0 18px rgba(242,193,78,.3);}
 .board-title .t-star{color:var(--gold-soft);font-size:.8em;}
 .mini-btns{display:flex;gap:8px;}
-.mini-btn{
-  background:var(--panel2);
-  border:1px solid var(--line);
-  color:var(--muted);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  padding:9px 14px;
-  border-radius:9px;
-}
+.mini-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:9px;}
 .mini-btn:hover{border-color:var(--gold);color:var(--cream);}
-.grid{
-  flex:1 1 auto;
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  grid-template-rows:auto repeat(5,1fr);
-  gap:10px;
-  min-height:0;
-}
+.grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto repeat(5,1fr);gap:10px;min-height:0;}
 .cat-head{
   display:flex;align-items:center;justify-content:center;text-align:center;
-  background:linear-gradient(180deg,var(--panel3),var(--panel2));
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px 8px;
-  font-size:clamp(12px,1.15vw,17px);
-  font-weight:800;
-  line-height:1.15;
-  color:var(--gold-soft);
-  letter-spacing:.02em;
-  min-height:64px;
+  background:linear-gradient(180deg,#9c2119,var(--red-deep));
+  border:1px solid #d64a3f;border-radius:12px;padding:12px 8px;
+  font-size:clamp(12px,1.15vw,17px);font-weight:800;line-height:1.15;
+  color:var(--gold-soft);letter-spacing:.02em;min-height:64px;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
 }
 .tile{
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#26385e,#1a2745);
-  border:1px solid var(--line);
-  border-radius:12px;
-  font-size:clamp(20px,2.6vw,42px);
-  font-weight:800;
-  color:var(--gold);
-  transition:.12s;
-  min-height:0;
+  background:linear-gradient(180deg,#1c4a30,#123021);
+  border:1px solid #3a6c4a;border-radius:12px;
+  font-size:clamp(20px,2.6vw,42px);font-weight:800;color:var(--gold);
+  transition:.12s;min-height:0;
 }
-.tile:hover:not(.used){background:linear-gradient(180deg,#2a3c63,#1d2b48);border-color:var(--gold);transform:translateY(-2px);}
-.tile.used{background:var(--bg2);border-color:#1a2438;color:#2b3a5a;cursor:default;font-size:0;}
-.tile.used::after{content:"\2726";font-size:clamp(16px,1.6vw,26px);color:#26344f;}
+.tile:hover:not(.used){background:linear-gradient(180deg,#256040,#17402a);border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.35);}
+.tile.used{background:#0c1e14;border-color:#17311f;color:#17311f;cursor:default;font-size:0;}
+.tile.used::after{content:"\2726";font-size:clamp(16px,1.6vw,26px);color:#2c4a34;}
 
 .leaderboard{flex:0 0 auto;display:flex;gap:12px;align-items:stretch;}
-.team-card{
-  flex:1;
-  background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:10px 16px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;
-  min-width:0;
-}
-.team-card.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;}
+.team-card{flex:1;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;}
+.team-card.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:linear-gradient(180deg,#3a2c0f,#241a08);}
 .tc-name{font-size:clamp(13px,1.35vw,19px);font-weight:700;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .tc-score{font-size:clamp(18px,2.2vw,34px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;}
 
-/* ---------- Question overlay ---------- */
-#question{background:radial-gradient(1100px 700px at 50% -10%, #223257 0%, #0b1120 70%);padding:0;}
+/* ---------- QUESTION ---------- */
+#question{background:radial-gradient(1100px 700px at 50% -10%, #1c4a30 0%, #0a1a11 72%);padding:0;}
 .q-wrap{flex:1;display:flex;flex-direction:column;padding:34px 54px 30px;gap:18px;min-height:0;}
 .q-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex:0 0 auto;}
 .q-cat{font-size:clamp(14px,1.7vw,22px);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;}
-.q-points{
-  background:var(--gold);color:#20180a;font-weight:900;
-  padding:8px 22px;border-radius:999px;
-  font-size:clamp(16px,1.9vw,26px);
-}
-.q-timer{
-  font-variant-numeric:tabular-nums;
-  font-size:clamp(20px,2.6vw,38px);
-  font-weight:800;
-  color:var(--gold-soft);
-  min-width:74px;text-align:right;
-}
-.q-timer.low{color:#ff6a55;}
-.q-text{
-  flex:1 1 auto;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  font-size:clamp(30px,5.4vw,76px);
-  font-weight:800;
-  line-height:1.14;
-  padding:10px 20px;
-  color:var(--cream);
-  text-wrap:balance;
-}
-.q-answer{
-  flex:0 0 auto;
-  display:none;
-  align-items:center;justify-content:center;text-align:center;
-  background:linear-gradient(180deg,rgba(63,174,106,.18),rgba(63,174,106,.08));
-  border:1px solid rgba(63,174,106,.5);
-  border-radius:16px;
-  padding:20px 26px;
-  font-size:clamp(22px,3.2vw,46px);
-  font-weight:800;
-  color:#9ff0c1;
-  text-wrap:balance;
-}
+.q-points{background:var(--gold);color:#20180a;font-weight:900;padding:8px 22px;border-radius:999px;font-size:clamp(16px,1.9vw,26px);}
+.q-timer{font-variant-numeric:tabular-nums;font-size:clamp(20px,2.6vw,38px);font-weight:800;color:var(--gold-soft);min-width:74px;text-align:right;}
+.q-timer.low{color:#ff8a73;}
+.q-text{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(30px,5.4vw,76px);font-weight:800;line-height:1.14;padding:10px 20px;color:var(--cream);text-wrap:balance;}
+.q-answer{flex:0 0 auto;display:none;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(79,191,130,.2),rgba(79,191,130,.08));border:1px solid rgba(79,191,130,.55);border-radius:16px;padding:20px 26px;font-size:clamp(22px,3.2vw,46px);font-weight:800;color:#a8f3c6;text-wrap:balance;}
 .q-answer.show{display:flex;}
 .q-actions{flex:0 0 auto;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;}
-.reveal-btn{
-  background:linear-gradient(180deg,#f2c14e,#e0a72e);
-  color:#241a06;border:none;
-  font-size:clamp(16px,1.9vw,23px);font-weight:800;
-  padding:16px 40px;border-radius:13px;
-}
+.reveal-btn{background:linear-gradient(180deg,#f7cf67,#e3a92c);color:#241a06;border:none;font-size:clamp(16px,1.9vw,23px);font-weight:800;padding:16px 40px;border-radius:13px;}
 .reveal-btn:hover{transform:translateY(-1px);}
-.award{
-  display:none;
-  flex-direction:column;align-items:center;gap:12px;width:100%;
-}
+.award{display:none;flex-direction:column;align-items:center;gap:12px;width:100%;}
 .award.show{display:flex;}
 .award-label{color:var(--muted);font-size:clamp(13px,1.4vw,17px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
 .award-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
-.award-btn{
-  background:var(--panel3);border:1px solid var(--line);
-  color:var(--cream);font-size:clamp(15px,1.7vw,21px);font-weight:800;
-  padding:14px 26px;border-radius:12px;min-width:140px;
-}
+.award-btn{background:var(--panel3);border:1px solid var(--line);color:var(--cream);font-size:clamp(15px,1.7vw,21px);font-weight:800;padding:14px 26px;border-radius:12px;min-width:140px;}
 .award-btn:hover{border-color:var(--gold);background:var(--panel2);}
 .award-btn.none{color:var(--muted);min-width:110px;}
 .award-btn .key{color:var(--gold);font-size:.75em;margin-left:8px;opacity:.7;}
 
-/* ---------- Results ---------- */
+/* ---------- RESULTS ---------- */
 #results{align-items:center;justify-content:center;padding:30px;}
 .res-card{width:min(760px,100%);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:40px 44px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);}
 .res-card .star-row{font-size:26px;}
@@ -259,35 +178,69 @@ button{font-family:inherit;cursor:pointer;}
 .res-winner{font-size:clamp(18px,2.2vw,28px);color:var(--cream);margin:0 0 26px;font-weight:800;}
 .res-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
 .res-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 22px;}
-.res-row.first{border-color:var(--gold);background:linear-gradient(180deg,#2a371f,#1e2917);}
+.res-row.first{border-color:var(--gold);background:linear-gradient(180deg,#3a2c0f,#241a08);}
 .res-row .rn{font-size:clamp(16px,1.9vw,23px);font-weight:800;color:var(--cream);}
 .res-row .rs{font-size:clamp(18px,2.2vw,28px);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;}
 .res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 
-/* ---------- Answer key print ---------- */
-#answerkey{display:none;}
-@media print{
-  body{background:#fff;color:#111;overflow:visible;}
-  .screen{display:none !important;}
-  #answerkey{display:block !important;position:static;padding:24px;color:#111;font-size:12px;}
-  #answerkey h1{font-size:20px;margin:0 0 4px;}
-  #answerkey .ak-sub{color:#555;margin:0 0 18px;font-size:11px;}
-  #answerkey h2{font-size:15px;margin:18px 0 8px;border-bottom:2px solid #111;padding-bottom:3px;}
-  #answerkey table{width:100%;border-collapse:collapse;margin-bottom:6px;}
-  #answerkey td{border:1px solid #999;padding:5px 7px;vertical-align:top;font-size:11px;}
-  #answerkey td.pt{width:44px;text-align:center;font-weight:700;}
-  #answerkey td.ans{color:#0a5c2c;font-weight:700;}
-}
+/* ---------- TRIVIA LIST ---------- */
+#trivia{height:100%;}
+.trivia-top{flex:0 0 auto;padding:16px 24px 12px;display:flex;flex-direction:column;gap:12px;}
+.trivia-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;}
+.trivia-title{font-family:Georgia,serif;font-size:clamp(20px,2.4vw,32px);color:var(--gold);display:flex;align-items:center;gap:12px;text-shadow:0 0 18px rgba(242,193,78,.3);}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em;padding:9px 16px;border-radius:999px;}
+.chip:hover{border-color:var(--gold);color:var(--cream);}
+.chip.sel{background:var(--gold);color:#20180a;border-color:var(--gold);}
+.trivia-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.trivia-count{color:var(--muted);font-size:13px;font-weight:600;}
+.trivia-list{flex:1 1 auto;overflow-y:auto;padding:6px 24px 30px;display:flex;flex-direction:column;gap:12px;max-width:1200px;width:100%;margin:0 auto;}
+.trivia-item{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 20px;}
+.trivia-item .ti-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.diff-badge{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid;}
+.diff-badge.easy{color:#a8f3c6;border-color:rgba(79,191,130,.6);background:rgba(79,191,130,.12);}
+.diff-badge.medium{color:var(--gold-soft);border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.12);}
+.diff-badge.hard{color:#ffab9c;border-color:rgba(181,42,34,.7);background:rgba(181,42,34,.18);}
+.ti-q{font-size:clamp(17px,1.9vw,23px);font-weight:700;line-height:1.35;color:var(--cream);}
+.ti-reveal{margin-top:12px;background:var(--panel3);border:1px solid var(--line);color:var(--gold-soft);font-size:14px;font-weight:700;padding:9px 18px;border-radius:10px;letter-spacing:.03em;}
+.ti-reveal:hover{border-color:var(--gold);}
+.ti-a{display:none;margin-top:12px;background:linear-gradient(180deg,rgba(79,191,130,.18),rgba(79,191,130,.07));border:1px solid rgba(79,191,130,.5);border-radius:11px;padding:13px 16px;font-size:clamp(16px,1.75vw,21px);font-weight:800;color:#a8f3c6;line-height:1.35;}
+.ti-a.show{display:block;}
 </style>
 </head>
 <body>
 
+<div id="snow"></div>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="screen active">
+  <div class="home-wrap">
+    <div class="star-row">&#9733; &#9733; &#9733;</div>
+    <h1>Grace City Christmas Quiz</h1>
+    <p class="sub">A whole-church Christmas game for tonight. Pick a mode below. Everything runs right here on the screen.</p>
+    <div class="mode-grid">
+      <button class="mode-card" id="toQuiz">
+        <div class="mc-star">&#9733; &#9733;</div>
+        <h2>Quiz Show</h2>
+        <p>The team board game. Split the room into teams, pick a point tile, reveal the answer, award the points. Leaderboard along the bottom, all the way to a winner.</p>
+        <p class="mc-meta">30 questions &middot; 6 categories &middot; team leaderboard</p>
+      </button>
+      <button class="mode-card" id="toTrivia">
+        <div class="mc-star">&#9733; &#9733;</div>
+        <h2>Trivia List</h2>
+        <p>A read-aloud list of Christmas trivia, grouped by difficulty. Tap a question to reveal its answer. Good for a rapid-fire round or a pick-a-number game.</p>
+        <p class="mc-meta">36 questions &middot; easy, medium, hard &middot; reveal answers</p>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SETUP ============ -->
-<section id="setup" class="screen active">
+<section id="setup" class="screen">
   <div class="setup-card">
     <div class="star-row">&#9733; &#9733; &#9733;</div>
-    <h1>Grace City <span class="accent">Christmas Quiz</span></h1>
-    <p class="setup-sub">A whole-church nativity game. Split the room into teams by section, pick a spokesperson for each, and let the host run the board. Every answer is Bible-based or a well-known Christian Christmas tradition.</p>
+    <h1>Quiz Show Setup</h1>
+    <p class="setup-sub">Split the room into teams by section, pick a spokesperson for each, and let the host run the board. Every answer is Bible-based or a well-known Christian Christmas tradition.</p>
 
     <p class="field-label">How many teams?</p>
     <div class="team-count" id="teamCount">
@@ -308,7 +261,7 @@ button{font-family:inherit;cursor:pointer;}
 
     <div class="setup-actions">
       <button class="primary-btn" id="startBtn">Start the Game</button>
-      <button class="ghost-btn" id="printKeyBtn">Print Host Answer Key</button>
+      <button class="back-btn" id="backHome">Back</button>
     </div>
 
     <p class="host-hint">
@@ -323,6 +276,7 @@ button{font-family:inherit;cursor:pointer;}
     <div class="board-title"><span class="t-star">&#9733;</span> Grace City Christmas Quiz</div>
     <div class="mini-btns">
       <button class="mini-btn" id="resetBtn">Reset Game</button>
+      <button class="mini-btn" id="boardHome">Home</button>
     </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -363,15 +317,34 @@ button{font-family:inherit;cursor:pointer;}
   </div>
 </section>
 
-<!-- ============ ANSWER KEY (print only) ============ -->
-<div id="answerkey"></div>
+<!-- ============ TRIVIA LIST ============ -->
+<section id="trivia" class="screen">
+  <div class="trivia-top">
+    <div class="trivia-bar">
+      <div class="trivia-title"><span style="color:var(--gold-soft)">&#9733;</span> Christmas Trivia List</div>
+      <div class="chips" id="triviaChips">
+        <button class="chip sel" data-f="all">All</button>
+        <button class="chip" data-f="easy">Easy</button>
+        <button class="chip" data-f="medium">Medium</button>
+        <button class="chip" data-f="hard">Hard</button>
+      </div>
+    </div>
+    <div class="trivia-tools">
+      <button class="mini-btn" id="revealAllBtn">Reveal All Answers</button>
+      <span class="trivia-count" id="triviaCount"></span>
+      <button class="back-btn" id="triviaHome" style="margin-left:auto;">Back</button>
+    </div>
+  </div>
+  <div class="trivia-list" id="triviaList"></div>
+</section>
 
 <script>
 (function(){
 "use strict";
+var $ = function(id){ return document.getElementById(id); };
 
-/* ================= QUESTION BANK ================= */
-var DATA = [
+/* ================= QUIZ BOARD DATA ================= */
+var QUIZ = [
   { name:"The Nativity", questions:[
     { pts:100, q:"In which town was Jesus born?", a:"Bethlehem." },
     { pts:200, q:"Which angel told Mary she would have a son?", a:"The angel Gabriel (Luke 1)." },
@@ -416,8 +389,76 @@ var DATA = [
   ]}
 ];
 
-var $ = function(id){ return document.getElementById(id); };
+/* ================= TRIVIA LIST DATA ================= */
+var TRIVIA = [
+  /* EASY */
+  { d:"easy", q:"In which town was Jesus born?", a:"Bethlehem." },
+  { d:"easy", q:"Who was Jesus' mother?", a:"Mary." },
+  { d:"easy", q:"What did the wise men follow to find Jesus?", a:"A star." },
+  { d:"easy", q:"What were the three gifts the wise men brought?", a:"Gold, frankincense and myrrh." },
+  { d:"easy", q:"What was baby Jesus laid in?", a:"A manger, a feeding trough for animals." },
+  { d:"easy", q:"Which angel told Mary she would give birth to Jesus?", a:"The angel Gabriel." },
+  { d:"easy", q:"What name, meaning 'God with us', was the child to be called?", a:"Emmanuel (Immanuel)." },
+  { d:"easy", q:"What is the day before Christmas called?", a:"Christmas Eve." },
+  { d:"easy", q:"On what date is Christmas celebrated?", a:"December 25." },
+  { d:"easy", q:"What do we call the season of waiting before Christmas?", a:"Advent." },
+  { d:"easy", q:"What plant with red berries is a traditional Christmas decoration?", a:"Holly." },
+  { d:"easy", q:"Who were the first people the angels told about Jesus' birth?", a:"Shepherds." },
 
+  /* MEDIUM */
+  { d:"medium", q:"How many wise men does the Bible say came to Jesus?", a:"It does not say. The number is not given; tradition says three because of the three gifts." },
+  { d:"medium", q:"Which prophet foretold that the Messiah would be born in Bethlehem?", a:"Micah (Micah 5:2)." },
+  { d:"medium", q:"What does the 'X' in 'Xmas' stand for?", a:"Christ. The X is the Greek letter Chi, the first letter of Christos (Christ)." },
+  { d:"medium", q:"Which real bishop is the legend of Santa Claus based on?", a:"St. Nicholas, the bishop of Myra." },
+  { d:"medium", q:"Which saint is credited with popularizing the nativity scene in 1223?", a:"St. Francis of Assisi." },
+  { d:"medium", q:"Which king ordered the killing of the infant boys in Bethlehem?", a:"King Herod the Great." },
+  { d:"medium", q:"What does Epiphany commemorate, and on what date?", a:"The visit of the Magi, on January 6." },
+  { d:"medium", q:"Who wrote the words to 'Silent Night' in Austria in 1818?", a:"Joseph Mohr. The music was by Franz Gruber." },
+  { d:"medium", q:"Which two Gospels tell the story of Jesus' birth?", a:"Matthew and Luke." },
+  { d:"medium", q:"What is the nine-night Mexican tradition that reenacts Mary and Joseph's search for lodging?", a:"Las Posadas." },
+  { d:"medium", q:"What is the Ethiopian Christmas festival called, celebrated on January 7?", a:"Gena (Genna)." },
+  { d:"medium", q:"What was Joseph's trade?", a:"A carpenter." },
+
+  /* HARD */
+  { d:"hard", q:"Which prophet wrote 'Out of Egypt I called my son'?", a:"Hosea (Hosea 11:1)." },
+  { d:"hard", q:"'Joy to the World' by Isaac Watts is based mainly on which psalm?", a:"Psalm 98 (with Psalm 96)." },
+  { d:"hard", q:"Who wrote the words to 'Hark! The Herald Angels Sing'?", a:"Charles Wesley." },
+  { d:"hard", q:"Which Roman emperor decreed the census that brought Mary and Joseph to Bethlehem?", a:"Caesar Augustus (Luke 2:1)." },
+  { d:"hard", q:"Which two Gospels contain no account of Jesus' birth?", a:"Mark and John." },
+  { d:"hard", q:"Who were the parents of John the Baptist?", a:"Elizabeth his mother and Zechariah his father." },
+  { d:"hard", q:"What does the name 'Jesus' mean?", a:"'The Lord saves' (God is salvation)." },
+  { d:"hard", q:"In which Gospel do we find the visit of the Magi?", a:"Matthew." },
+  { d:"hard", q:"Which elderly man at the temple blessed the infant Jesus and said he had seen the Lord's salvation?", a:"Simeon (Luke 2:25-32)." },
+  { d:"hard", q:"Which prophetess at the temple gave thanks and spoke of the child to all who awaited redemption?", a:"Anna (Luke 2:36-38)." },
+  { d:"hard", q:"Which Old Testament figure spoke of 'a star that shall come out of Jacob'?", a:"Balaam (Numbers 24:17)." },
+  { d:"hard", q:"Which carol's tune was composed by Felix Mendelssohn?", a:"'Hark! The Herald Angels Sing.'" }
+];
+
+/* ================= SNOW ================= */
+(function makeSnow(){
+  var box = $('snow');
+  var n = 46;
+  for(var i=0;i<n;i++){
+    var f = document.createElement('i');
+    var size = 2 + Math.random()*3.5;
+    f.style.width = size+'px';
+    f.style.height = size+'px';
+    f.style.left = (Math.random()*100)+'vw';
+    f.style.opacity = (0.25 + Math.random()*0.35).toFixed(2);
+    f.style.animationDuration = (9 + Math.random()*11).toFixed(1)+'s';
+    f.style.animationDelay = (-Math.random()*20).toFixed(1)+'s';
+    f.style.setProperty('--drift', ((Math.random()*80)-40).toFixed(0)+'px');
+    box.appendChild(f);
+  }
+})();
+
+/* ================= SCREENS ================= */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  $(id).classList.add('active');
+}
+
+/* ================= QUIZ STATE ================= */
 var state = {
   teamCount: 2,
   teams: [],
@@ -429,10 +470,16 @@ var state = {
   revealed: false
 };
 
-/* ---------- Setup screen ---------- */
+/* ---- home ---- */
+$('toQuiz').addEventListener('click', function(){ showScreen('setup'); });
+$('toTrivia').addEventListener('click', function(){ showScreen('trivia'); renderTrivia('all'); });
+$('backHome').addEventListener('click', function(){ showScreen('home'); });
+$('boardHome').addEventListener('click', function(){ stopTimer(); showScreen('home'); });
+$('triviaHome').addEventListener('click', function(){ showScreen('home'); });
+
+/* ---- setup ---- */
 var countBtns = document.querySelectorAll('.count-btn');
 var teamInputs = $('teamInputs');
-
 countBtns.forEach(function(b){
   b.addEventListener('click', function(){
     countBtns.forEach(function(x){ x.classList.remove('sel'); });
@@ -441,20 +488,18 @@ countBtns.forEach(function(b){
     buildInputs();
   });
 });
-
 function buildInputs(){
   var n = state.teamCount;
   teamInputs.className = (n===4?'four':(n===3?'three':'two'));
+  var cur = teamInputs.querySelectorAll('.team-input');
   var html = '';
   for(var i=0;i<n;i++){
-    var val = (teamInputs.querySelectorAll('.team-input')[i] || {}).value || ('Team '+(i+1));
+    var val = (cur[i] ? cur[i].value : '') || ('Team '+(i+1));
     html += '<input class="team-input" value="'+val.replace(/"/g,'&quot;')+'" maxlength="18">';
   }
   teamInputs.innerHTML = html;
 }
-
 $('startBtn').addEventListener('click', startGame);
-$('printKeyBtn').addEventListener('click', function(){ buildAnswerKey(); window.print(); });
 $('timerToggle').addEventListener('change', function(e){ state.timerOn = e.target.checked; });
 
 function startGame(){
@@ -471,26 +516,18 @@ function startGame(){
   renderLeaderboard();
 }
 
-/* ---------- Screens ---------- */
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
-  $(id).classList.add('active');
-}
-
-/* ---------- Board ---------- */
+/* ---- board ---- */
 function renderBoard(){
   var grid = $('grid');
   grid.innerHTML = '';
-  // category headers
-  DATA.forEach(function(cat){
+  QUIZ.forEach(function(cat){
     var h = document.createElement('div');
     h.className = 'cat-head';
     h.textContent = cat.name;
     grid.appendChild(h);
   });
-  // 5 rows of tiles
   for(let qi=0; qi<5; qi++){
-    DATA.forEach(function(cat, ci){
+    QUIZ.forEach(function(cat, ci){
       var q = cat.questions[qi];
       var key = ci+'-'+qi;
       var t = document.createElement('button');
@@ -505,12 +542,10 @@ function renderBoard(){
       grid.appendChild(t);
     });
   }
-  // if all used, offer results
-  if(Object.keys(state.used).length === DATA.length*5){
+  if(Object.keys(state.used).length === QUIZ.length*5){
     setTimeout(showResults, 500);
   }
 }
-
 function renderLeaderboard(){
   var lb = $('leaderboard');
   lb.innerHTML = '';
@@ -524,9 +559,9 @@ function renderLeaderboard(){
   });
 }
 
-/* ---------- Question ---------- */
+/* ---- question ---- */
 function openQuestion(ci, qi){
-  var cat = DATA[ci];
+  var cat = QUIZ[ci];
   var q = cat.questions[qi];
   state.current = { ci:ci, qi:qi, pts:q.pts, q:q.q, a:q.a };
   state.revealed = false;
@@ -544,7 +579,6 @@ function openQuestion(ci, qi){
   startTimer();
   showScreen('question');
 }
-
 function startTimer(){
   stopTimer();
   if(!state.timerOn){ $('qTimer').textContent = ''; return; }
@@ -561,7 +595,6 @@ function startTimer(){
 function stopTimer(){
   if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
 }
-
 function revealAnswer(){
   if(state.revealed) return;
   state.revealed = true;
@@ -570,7 +603,6 @@ function revealAnswer(){
   $('qActions').style.display = 'none';
   $('award').classList.add('show');
 }
-
 function buildAwardButtons(){
   var row = $('awardRow');
   row.innerHTML = '';
@@ -588,12 +620,9 @@ function buildAwardButtons(){
   none.addEventListener('click', function(){ award(-1); });
   row.appendChild(none);
 }
-
 function award(teamIndex){
   if(!state.current) return;
-  if(teamIndex >= 0){
-    state.teams[teamIndex].score += state.current.pts;
-  }
+  if(teamIndex >= 0){ state.teams[teamIndex].score += state.current.pts; }
   state.used[state.current.ci + '-' + state.current.qi] = true;
   state.current = null;
   stopTimer();
@@ -601,17 +630,15 @@ function award(teamIndex){
   renderLeaderboard();
   showScreen('board');
 }
-
 function closeQuestion(){
   if(!state.current) return;
   state.current = null;
   stopTimer();
   showScreen('board');
 }
-
 $('revealBtn').addEventListener('click', revealAnswer);
 
-/* ---------- Results ---------- */
+/* ---- results ---- */
 function showResults(){
   stopTimer();
   var sorted = state.teams.slice().sort(function(a,b){ return b.score - a.score; });
@@ -627,7 +654,6 @@ function showResults(){
   $('resWinner').textContent = sorted.length ? 'Winner: ' + sorted[0].name + ' with ' + sorted[0].score + ' points' : '';
   showScreen('results');
 }
-
 $('toBoardBtn').addEventListener('click', function(){ showScreen('board'); });
 $('playAgainBtn').addEventListener('click', function(){
   state.teams.forEach(function(t){ t.score = 0; });
@@ -645,10 +671,9 @@ $('resetBtn').addEventListener('click', function(){
   showScreen('setup');
 });
 
-/* ---------- Keyboard shortcuts ---------- */
+/* ---- keyboard shortcuts ---- */
 document.addEventListener('keydown', function(e){
-  var qActive = $('question').classList.contains('active');
-  if(!qActive) return;
+  if(!$('question').classList.contains('active')) return;
   if(e.key === ' ' || e.key === 'Enter'){
     if(!state.revealed){ e.preventDefault(); revealAnswer(); }
   } else if(e.key === 'Escape'){
@@ -660,25 +685,55 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-/* ---------- Answer key ---------- */
-function buildAnswerKey(){
-  var ak = $('answerkey');
-  var html = '<h1>Grace City Christmas Quiz - Host Answer Key</h1>' +
-             '<p class="ak-sub">Print this and keep it at the laptop. Questions and answers in board order.</p>';
-  DATA.forEach(function(cat){
-    html += '<h2>'+cat.name+'</h2><table>';
-    cat.questions.forEach(function(q){
-      html += '<tr><td class="pt">'+q.pts+'</td><td>'+escapeHtml(q.q)+'<br><span class="ans">'+escapeHtml(q.a)+'</span></td></tr>';
-    });
-    html += '</table>';
+/* ================= TRIVIA LIST ================= */
+var triviaFilter = 'all';
+var revealAll = false;
+var chipEls = document.querySelectorAll('#triviaChips .chip');
+chipEls.forEach(function(ch){
+  ch.addEventListener('click', function(){
+    chipEls.forEach(function(x){ x.classList.remove('sel'); });
+    ch.classList.add('sel');
+    triviaFilter = ch.dataset.f;
+    renderTrivia(triviaFilter);
   });
-  ak.innerHTML = html;
-}
-function escapeHtml(s){
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+});
+$('revealAllBtn').addEventListener('click', function(){
+  revealAll = !revealAll;
+  $('revealAllBtn').textContent = revealAll ? 'Hide All Answers' : 'Reveal All Answers';
+  renderTrivia(triviaFilter);
+});
+function renderTrivia(filter){
+  var list = $('triviaList');
+  list.innerHTML = '';
+  var shown = 0;
+  TRIVIA.forEach(function(item){
+    if(filter !== 'all' && item.d !== filter) return;
+    shown++;
+    var card = document.createElement('div');
+    card.className = 'trivia-item';
+    card.innerHTML =
+      '<div class="ti-top"><span class="diff-badge '+item.d+'">'+item.d+'</span></div>' +
+      '<div class="ti-q"></div>' +
+      '<button class="ti-reveal">Reveal answer</button>' +
+      '<div class="ti-a"></div>';
+    card.querySelector('.ti-q').textContent = item.q;
+    var ans = card.querySelector('.ti-a');
+    ans.textContent = item.a;
+    var btn = card.querySelector('.ti-reveal');
+    if(revealAll){
+      ans.classList.add('show');
+      btn.style.display = 'none';
+    }
+    btn.addEventListener('click', function(){
+      ans.classList.toggle('show');
+      btn.textContent = ans.classList.contains('show') ? 'Hide answer' : 'Reveal answer';
+    });
+    list.appendChild(card);
+  });
+  $('triviaCount').textContent = shown + ' question' + (shown===1?'':'s') + ' shown';
 }
 
-/* init: build default inputs */
+/* init */
 buildInputs();
 })();
 </script>
