@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grace City Christmas Quiz</title>
+<style>
+:root{
+  --bg:#0c1220;
+  --bg2:#131c30;
+  --panel:#18233a;
+  --panel2:#1f2c47;
+  --panel3:#243356;
+  --gold:#e7b53b;
+  --gold-soft:#f3d98a;
+  --red:#c8402f;
+  --cream:#f6f1e4;
+  --muted:#9fb0cc;
+  --line:#3a4e78;
+  --good:#3fae6a;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:radial-gradient(1200px 760px at 50% -12%, #1b2946 0%, var(--bg) 62%);
+  color:var(--cream);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ---------- Setup ---------- */
+#setup{align-items:center;justify-content:center;padding:28px;overflow:auto;}
+.setup-card{
+  width:min(820px,100%);
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:38px 44px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+.star-row{color:var(--gold);letter-spacing:.6em;font-size:20px;margin-bottom:10px;}
+.setup-card h1{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(30px,4.4vw,52px);
+  line-height:1.04;
+  margin:0 0 6px;
+  color:var(--cream);
+}
+.setup-card h1 .accent{color:var(--gold);}
+.setup-sub{color:var(--muted);font-size:clamp(14px,1.6vw,18px);margin:0 0 26px;line-height:1.5;}
+.field-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700;}
+.team-count{display:flex;gap:10px;margin-bottom:22px;}
+.count-btn{
+  flex:1;
+  background:var(--panel3);
+  border:1px solid var(--line);
+  color:var(--cream);
+  font-size:20px;
+  font-weight:700;
+  padding:14px 0;
+  border-radius:12px;
+  transition:.15s;
+}
+.count-btn:hover{border-color:var(--gold);}
+.count-btn.sel{background:var(--gold);color:#20180a;border-color:var(--gold);}
+#teamInputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+#teamInputs.three{grid-template-columns:1fr 1fr 1fr;}
+#teamInputs.four{grid-template-columns:1fr 1fr 1fr 1fr;}
+.team-input{
+  background:var(--bg2);
+  border:1px solid var(--line);
+  color:var(--cream);
+  font-size:17px;
+  padding:13px 15px;
+  border-radius:11px;
+  width:100%;
+}
+.team-input:focus{outline:none;border-color:var(--gold);}
+.row-opts{display:flex;align-items:center;gap:14px;margin-bottom:26px;flex-wrap:wrap;}
+.toggle{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--cream);cursor:pointer;user-select:none;}
+.toggle input{width:20px;height:20px;accent-color:var(--gold);cursor:pointer;}
+.setup-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.primary-btn{
+  background:linear-gradient(180deg,#f2c14e,#e0a72e);
+  color:#241a06;
+  border:none;
+  font-size:22px;
+  font-weight:800;
+  padding:18px 40px;
+  border-radius:14px;
+  box-shadow:0 10px 24px rgba(231,181,59,.28);
+  transition:.15s;
+}
+.primary-btn:hover{transform:translateY(-1px);}
+.ghost-btn{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:15px;
+  font-weight:600;
+  padding:15px 22px;
+  border-radius:12px;
+}
+.ghost-btn:hover{border-color:var(--gold);color:var(--cream);}
+.host-hint{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6;}
+.host-hint b{color:var(--gold-soft);font-weight:700;}
+
+/* ---------- Board ---------- */
+#board{padding:16px 20px 14px;gap:12px;height:100%;}
+.board-top{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;gap:16px;}
+.board-title{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(18px,2.1vw,30px);
+  color:var(--gold);
+  letter-spacing:.02em;
+  display:flex;align-items:center;gap:12px;
+}
+.board-title .t-star{color:var(--gold-soft);font-size:.8em;}
+.mini-btns{display:flex;gap:8px;}
+.mini-btn{
+  background:var(--panel2);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:9px 14px;
+  border-radius:9px;
+}
+.mini-btn:hover{border-color:var(--gold);color:var(--cream);}
+.grid{
+  flex:1 1 auto;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:auto repeat(5,1fr);
+  gap:10px;
+  min-height:0;
+}
+.cat-head{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,var(--panel3),var(--panel2));
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 8px;
+  font-size:clamp(12px,1.15vw,17px);
+  font-weight:800;
+  line-height:1.15;
+  color:var(--gold-soft);
+  letter-spacing:.02em;
+  min-height:64px;
+}
+.tile{
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#26385e,#1a2745);
+  border:1px solid var(--line);
+  border-radius:12px;
+  font-size:clamp(20px,2.6vw,42px);
+  font-weight:800;
+  color:var(--gold);
+  transition:.12s;
+  min-height:0;
+}
+.tile:hover:not(.used){background:linear-gradient(180deg,#2a3c63,#1d2b48);border-color:var(--gold);transform:translateY(-2px);}
+.tile.used{background:var(--bg2);border-color:#1a2438;color:#2b3a5a;cursor:default;font-size:0;}
+.tile.used::after{content:"\2726";font-size:clamp(16px,1.6vw,26px);color:#26344f;}
+
+.leaderboard{flex:0 0 auto;display:flex;gap:12px;align-items:stretch;}
+.team-card{
+  flex:1;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  min-width:0;
+}
+.team-card.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;}
+.tc-name{font-size:clamp(13px,1.35vw,19px);font-weight:700;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tc-score{font-size:clamp(18px,2.2vw,34px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;}
+
+/* ---------- Question overlay ---------- */
+#question{background:radial-gradient(1100px 700px at 50% -10%, #223257 0%, #0b1120 70%);padding:0;}
+.q-wrap{flex:1;display:flex;flex-direction:column;padding:34px 54px 30px;gap:18px;min-height:0;}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex:0 0 auto;}
+.q-cat{font-size:clamp(14px,1.7vw,22px);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;}
+.q-points{
+  background:var(--gold);color:#20180a;font-weight:900;
+  padding:8px 22px;border-radius:999px;
+  font-size:clamp(16px,1.9vw,26px);
+}
+.q-timer{
+  font-variant-numeric:tabular-nums;
+  font-size:clamp(20px,2.6vw,38px);
+  font-weight:800;
+  color:var(--gold-soft);
+  min-width:74px;text-align:right;
+}
+.q-timer.low{color:#ff6a55;}
+.q-text{
+  flex:1 1 auto;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:clamp(30px,5.4vw,76px);
+  font-weight:800;
+  line-height:1.14;
+  padding:10px 20px;
+  color:var(--cream);
+  text-wrap:balance;
+}
+.q-answer{
+  flex:0 0 auto;
+  display:none;
+  align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,rgba(63,174,106,.18),rgba(63,174,106,.08));
+  border:1px solid rgba(63,174,106,.5);
+  border-radius:16px;
+  padding:20px 26px;
+  font-size:clamp(22px,3.2vw,46px);
+  font-weight:800;
+  color:#9ff0c1;
+  text-wrap:balance;
+}
+.q-answer.show{display:flex;}
+.q-actions{flex:0 0 auto;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;}
+.reveal-btn{
+  background:linear-gradient(180deg,#f2c14e,#e0a72e);
+  color:#241a06;border:none;
+  font-size:clamp(16px,1.9vw,23px);font-weight:800;
+  padding:16px 40px;border-radius:13px;
+}
+.reveal-btn:hover{transform:translateY(-1px);}
+.award{
+  display:none;
+  flex-direction:column;align-items:center;gap:12px;width:100%;
+}
+.award.show{display:flex;}
+.award-label{color:var(--muted);font-size:clamp(13px,1.4vw,17px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.award-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.award-btn{
+  background:var(--panel3);border:1px solid var(--line);
+  color:var(--cream);font-size:clamp(15px,1.7vw,21px);font-weight:800;
+  padding:14px 26px;border-radius:12px;min-width:140px;
+}
+.award-btn:hover{border-color:var(--gold);background:var(--panel2);}
+.award-btn.none{color:var(--muted);min-width:110px;}
+.award-btn .key{color:var(--gold);font-size:.75em;margin-left:8px;opacity:.7;}
+
+/* ---------- Results ---------- */
+#results{align-items:center;justify-content:center;padding:30px;}
+.res-card{width:min(760px,100%);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:40px 44px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.55);}
+.res-card .star-row{font-size:26px;}
+.res-card h2{font-family:Georgia,serif;font-size:clamp(30px,4.4vw,52px);margin:6px 0 4px;color:var(--gold);}
+.res-winner{font-size:clamp(18px,2.2vw,28px);color:var(--cream);margin:0 0 26px;font-weight:800;}
+.res-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.res-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 22px;}
+.res-row.first{border-color:var(--gold);background:linear-gradient(180deg,#2a371f,#1e2917);}
+.res-row .rn{font-size:clamp(16px,1.9vw,23px);font-weight:800;color:var(--cream);}
+.res-row .rs{font-size:clamp(18px,2.2vw,28px);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ---------- Answer key print ---------- */
+#answerkey{display:none;}
+@media print{
+  body{background:#fff;color:#111;overflow:visible;}
+  .screen{display:none !important;}
+  #answerkey{display:block !important;position:static;padding:24px;color:#111;font-size:12px;}
+  #answerkey h1{font-size:20px;margin:0 0 4px;}
+  #answerkey .ak-sub{color:#555;margin:0 0 18px;font-size:11px;}
+  #answerkey h2{font-size:15px;margin:18px 0 8px;border-bottom:2px solid #111;padding-bottom:3px;}
+  #answerkey table{width:100%;border-collapse:collapse;margin-bottom:6px;}
+  #answerkey td{border:1px solid #999;padding:5px 7px;vertical-align:top;font-size:11px;}
+  #answerkey td.pt{width:44px;text-align:center;font-weight:700;}
+  #answerkey td.ans{color:#0a5c2c;font-weight:700;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SETUP ============ -->
+<section id="setup" class="screen active">
+  <div class="setup-card">
+    <div class="star-row">&#9733; &#9733; &#9733;</div>
+    <h1>Grace City <span class="accent">Christmas Quiz</span></h1>
+    <p class="setup-sub">A whole-church nativity game. Split the room into teams by section, pick a spokesperson for each, and let the host run the board. Every answer is Bible-based or a well-known Christian Christmas tradition.</p>
+
+    <p class="field-label">How many teams?</p>
+    <div class="team-count" id="teamCount">
+      <button class="count-btn sel" data-n="2">2</button>
+      <button class="count-btn" data-n="3">3</button>
+      <button class="count-btn" data-n="4">4</button>
+    </div>
+
+    <p class="field-label">Team names (optional)</p>
+    <div id="teamInputs" class="two">
+      <input class="team-input" value="Team 1" maxlength="18">
+      <input class="team-input" value="Team 2" maxlength="18">
+    </div>
+
+    <div class="row-opts">
+      <label class="toggle"><input type="checkbox" id="timerToggle" checked> 30-second answer timer</label>
+    </div>
+
+    <div class="setup-actions">
+      <button class="primary-btn" id="startBtn">Start the Game</button>
+      <button class="ghost-btn" id="printKeyBtn">Print Host Answer Key</button>
+    </div>
+
+    <p class="host-hint">
+      <b>Running it on the projector:</b> open this page full screen (F11). Click a point tile to show a question, click <b>Reveal Answer</b>, then click the team that answered to award the points. Keyboard: <b>Space</b> reveals, <b>1-4</b> award a team, <b>0</b> awards no one, <b>Esc</b> closes a question.
+    </p>
+  </div>
+</section>
+
+<!-- ============ BOARD ============ -->
+<section id="board" class="screen">
+  <div class="board-top">
+    <div class="board-title"><span class="t-star">&#9733;</span> Grace City Christmas Quiz</div>
+    <div class="mini-btns">
+      <button class="mini-btn" id="resetBtn">Reset Game</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="leaderboard" id="leaderboard"></div>
+</section>
+
+<!-- ============ QUESTION ============ -->
+<section id="question" class="screen">
+  <div class="q-wrap">
+    <div class="q-head">
+      <span class="q-cat" id="qCat">Category</span>
+      <span class="q-points" id="qPoints">100</span>
+      <span class="q-timer" id="qTimer">30</span>
+    </div>
+    <div class="q-text" id="qText">Question appears here.</div>
+    <div class="q-answer" id="qAnswer">Answer</div>
+    <div class="q-actions" id="qActions">
+      <button class="reveal-btn" id="revealBtn">Reveal Answer</button>
+    </div>
+    <div class="award" id="award">
+      <div class="award-label">Who answered correctly?</div>
+      <div class="award-row" id="awardRow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results" class="screen">
+  <div class="res-card">
+    <div class="star-row">&#9733; &#9733; &#9733;</div>
+    <h2 id="resTitle">Final Scores</h2>
+    <p class="res-winner" id="resWinner"></p>
+    <div class="res-list" id="resList"></div>
+    <div class="res-actions">
+      <button class="ghost-btn" id="playAgainBtn">Play Again</button>
+      <button class="primary-btn" id="toBoardBtn" style="font-size:17px;padding:14px 28px;">Back to Board</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANSWER KEY (print only) ============ -->
+<div id="answerkey"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= QUESTION BANK ================= */
+var DATA = [
+  { name:"The Nativity", questions:[
+    { pts:100, q:"In which town was Jesus born?", a:"Bethlehem." },
+    { pts:200, q:"Which angel told Mary she would have a son?", a:"The angel Gabriel (Luke 1)." },
+    { pts:300, q:"Why was baby Jesus laid in a manger?", a:"There was no room for them in the inn (Luke 2:7)." },
+    { pts:400, q:"Who were the first people the angels told about Jesus' birth?", a:"Shepherds keeping watch over their flock (Luke 2:8-20)." },
+    { pts:500, q:"What name, meaning 'God with us', did Isaiah and the angel say the child would be called?", a:"Immanuel (Emmanuel). Matthew 1:23." }
+  ]},
+  { name:"Prophecies Fulfilled", questions:[
+    { pts:100, q:"Which prophet foretold that the Messiah would be born in Bethlehem?", a:"Micah (Micah 5:2)." },
+    { pts:200, q:"Isaiah 7:14 says a virgin will conceive and call her son by what name?", a:"Immanuel, meaning 'God with us'." },
+    { pts:300, q:"Isaiah 9:6 calls the child 'Wonderful Counselor, Mighty God, Everlasting Father' and what?", a:"Prince of Peace." },
+    { pts:400, q:"Which prophet wrote 'Out of Egypt I called my son'?", a:"Hosea (Hosea 11:1)." },
+    { pts:500, q:"Which prophet spoke of a voice crying in the wilderness, 'Prepare the way of the Lord'?", a:"Isaiah (Isaiah 40:3)." }
+  ]},
+  { name:"Carols & Hymns", questions:[
+    { pts:100, q:"Which carol begins 'Silent night, holy night'?", a:"Silent Night." },
+    { pts:200, q:"In 'O Come, O Come, Emmanuel', what does 'Emmanuel' mean?", a:"God with us." },
+    { pts:300, q:"Which carol tells of a king bearing gifts of gold, frankincense and myrrh?", a:"We Three Kings." },
+    { pts:400, q:"Who wrote the words to 'Hark! The Herald Angels Sing'?", a:"Charles Wesley." },
+    { pts:500, q:"'Joy to the World' by Isaac Watts is based mostly on which psalm?", a:"Psalm 98 (with Psalm 96)." }
+  ]},
+  { name:"Traditions & Symbols", questions:[
+    { pts:100, q:"What does the 'X' in 'Xmas' actually represent?", a:"The Greek letter Chi, the first letter of 'Christ'. Xmas still means Christ-mass." },
+    { pts:200, q:"Which real historical figure is behind the legend of Santa Claus?", a:"St. Nicholas, the bishop of Myra." },
+    { pts:300, q:"Which saint is credited with popularizing the nativity (manger) scene in 1223?", a:"St. Francis of Assisi." },
+    { pts:400, q:"What is the four-week season of waiting and preparation before Christmas called?", a:"Advent." },
+    { pts:500, q:"Epiphany, which commemorates the visit of the Magi, falls on what date?", a:"January 6." }
+  ]},
+  { name:"Wise Men & Shepherds", questions:[
+    { pts:100, q:"What three gifts did the Magi bring to Jesus?", a:"Gold, frankincense and myrrh." },
+    { pts:200, q:"How many wise men does the Bible say came?", a:"It does not say. The number is not given; tradition says three because of the three gifts." },
+    { pts:300, q:"From where did the Magi come?", a:"From the east (Matthew 2:1)." },
+    { pts:400, q:"What guided the Magi to Jesus?", a:"A star, the Star of Bethlehem." },
+    { pts:500, q:"Which king tried to kill the infant Jesus, prompting the flight to Egypt?", a:"King Herod the Great." }
+  ]},
+  { name:"Around the World", questions:[
+    { pts:100, q:"In Mexico, what nine-night tradition reenacts Mary and Joseph's search for lodging?", a:"Las Posadas." },
+    { pts:200, q:"In the Philippines, nine dawn masses before Christmas are called what?", a:"Simbang Gabi." },
+    { pts:300, q:"Many Orthodox Christians celebrate Christmas on what date, following the Julian calendar?", a:"January 7." },
+    { pts:400, q:"In Ethiopia, what is the Christmas festival called, celebrated on January 7?", a:"Gena (Genna)." },
+    { pts:500, q:"'The Twelve Days of Christmas' run from Christmas Day to which feast?", a:"Epiphany (Twelfth Night, January 5-6)." }
+  ]}
+];
+
+var $ = function(id){ return document.getElementById(id); };
+
+var state = {
+  teamCount: 2,
+  teams: [],
+  used: {},
+  current: null,
+  timerOn: true,
+  timeLeft: 30,
+  timerId: null,
+  revealed: false
+};
+
+/* ---------- Setup screen ---------- */
+var countBtns = document.querySelectorAll('.count-btn');
+var teamInputs = $('teamInputs');
+
+countBtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    countBtns.forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+    state.teamCount = parseInt(b.dataset.n,10);
+    buildInputs();
+  });
+});
+
+function buildInputs(){
+  var n = state.teamCount;
+  teamInputs.className = (n===4?'four':(n===3?'three':'two'));
+  var html = '';
+  for(var i=0;i<n;i++){
+    var val = (teamInputs.querySelectorAll('.team-input')[i] || {}).value || ('Team '+(i+1));
+    html += '<input class="team-input" value="'+val.replace(/"/g,'&quot;')+'" maxlength="18">';
+  }
+  teamInputs.innerHTML = html;
+}
+
+$('startBtn').addEventListener('click', startGame);
+$('printKeyBtn').addEventListener('click', function(){ buildAnswerKey(); window.print(); });
+$('timerToggle').addEventListener('change', function(e){ state.timerOn = e.target.checked; });
+
+function startGame(){
+  var inputs = teamInputs.querySelectorAll('.team-input');
+  state.teams = [];
+  for(var i=0;i<inputs.length;i++){
+    var nm = inputs[i].value.trim() || ('Team '+(i+1));
+    state.teams.push({ name: nm, score: 0 });
+  }
+  state.used = {};
+  state.current = null;
+  showScreen('board');
+  renderBoard();
+  renderLeaderboard();
+}
+
+/* ---------- Screens ---------- */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  $(id).classList.add('active');
+}
+
+/* ---------- Board ---------- */
+function renderBoard(){
+  var grid = $('grid');
+  grid.innerHTML = '';
+  // category headers
+  DATA.forEach(function(cat){
+    var h = document.createElement('div');
+    h.className = 'cat-head';
+    h.textContent = cat.name;
+    grid.appendChild(h);
+  });
+  // 5 rows of tiles
+  for(let qi=0; qi<5; qi++){
+    DATA.forEach(function(cat, ci){
+      var q = cat.questions[qi];
+      var key = ci+'-'+qi;
+      var t = document.createElement('button');
+      t.className = 'tile' + (state.used[key] ? ' used' : '');
+      t.textContent = q.pts;
+      t.dataset.key = key;
+      if(!state.used[key]){
+        t.addEventListener('click', function(){ openQuestion(ci, qi); });
+      } else {
+        t.disabled = true;
+      }
+      grid.appendChild(t);
+    });
+  }
+  // if all used, offer results
+  if(Object.keys(state.used).length === DATA.length*5){
+    setTimeout(showResults, 500);
+  }
+}
+
+function renderLeaderboard(){
+  var lb = $('leaderboard');
+  lb.innerHTML = '';
+  var max = Math.max.apply(null, state.teams.map(function(t){return t.score;}));
+  state.teams.forEach(function(team){
+    var c = document.createElement('div');
+    c.className = 'team-card' + (team.score === max && max > 0 ? ' lead' : '');
+    c.innerHTML = '<span class="tc-name"></span><span class="tc-score">'+team.score+'</span>';
+    c.querySelector('.tc-name').textContent = team.name;
+    lb.appendChild(c);
+  });
+}
+
+/* ---------- Question ---------- */
+function openQuestion(ci, qi){
+  var cat = DATA[ci];
+  var q = cat.questions[qi];
+  state.current = { ci:ci, qi:qi, pts:q.pts, q:q.q, a:q.a };
+  state.revealed = false;
+
+  $('qCat').textContent = cat.name;
+  $('qPoints').textContent = q.pts;
+  $('qText').textContent = q.q;
+  $('qAnswer').textContent = q.a;
+  $('qAnswer').classList.remove('show');
+  $('award').classList.remove('show');
+  $('qActions').style.display = 'flex';
+  $('revealBtn').style.display = 'inline-block';
+
+  buildAwardButtons();
+  startTimer();
+  showScreen('question');
+}
+
+function startTimer(){
+  stopTimer();
+  if(!state.timerOn){ $('qTimer').textContent = ''; return; }
+  state.timeLeft = 30;
+  $('qTimer').textContent = state.timeLeft;
+  $('qTimer').classList.remove('low');
+  state.timerId = setInterval(function(){
+    state.timeLeft--;
+    $('qTimer').textContent = state.timeLeft;
+    if(state.timeLeft <= 10) $('qTimer').classList.add('low');
+    if(state.timeLeft <= 0){ stopTimer(); }
+  }, 1000);
+}
+function stopTimer(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+}
+
+function revealAnswer(){
+  if(state.revealed) return;
+  state.revealed = true;
+  stopTimer();
+  $('qAnswer').classList.add('show');
+  $('qActions').style.display = 'none';
+  $('award').classList.add('show');
+}
+
+function buildAwardButtons(){
+  var row = $('awardRow');
+  row.innerHTML = '';
+  state.teams.forEach(function(team, i){
+    var b = document.createElement('button');
+    b.className = 'award-btn';
+    b.innerHTML = '<span class="nm"></span><span class="key">'+(i+1)+'</span>';
+    b.querySelector('.nm').textContent = team.name;
+    b.addEventListener('click', function(){ award(i); });
+    row.appendChild(b);
+  });
+  var none = document.createElement('button');
+  none.className = 'award-btn none';
+  none.innerHTML = 'No one<span class="key">0</span>';
+  none.addEventListener('click', function(){ award(-1); });
+  row.appendChild(none);
+}
+
+function award(teamIndex){
+  if(!state.current) return;
+  if(teamIndex >= 0){
+    state.teams[teamIndex].score += state.current.pts;
+  }
+  state.used[state.current.ci + '-' + state.current.qi] = true;
+  state.current = null;
+  stopTimer();
+  renderBoard();
+  renderLeaderboard();
+  showScreen('board');
+}
+
+function closeQuestion(){
+  if(!state.current) return;
+  state.current = null;
+  stopTimer();
+  showScreen('board');
+}
+
+$('revealBtn').addEventListener('click', revealAnswer);
+
+/* ---------- Results ---------- */
+function showResults(){
+  stopTimer();
+  var sorted = state.teams.slice().sort(function(a,b){ return b.score - a.score; });
+  var list = $('resList');
+  list.innerHTML = '';
+  sorted.forEach(function(team, i){
+    var r = document.createElement('div');
+    r.className = 'res-row' + (i === 0 ? ' first' : '');
+    r.innerHTML = '<span class="rn"></span><span class="rs">'+team.score+'</span>';
+    r.querySelector('.rn').textContent = (i+1)+'. '+team.name;
+    list.appendChild(r);
+  });
+  $('resWinner').textContent = sorted.length ? 'Winner: ' + sorted[0].name + ' with ' + sorted[0].score + ' points' : '';
+  showScreen('results');
+}
+
+$('toBoardBtn').addEventListener('click', function(){ showScreen('board'); });
+$('playAgainBtn').addEventListener('click', function(){
+  state.teams.forEach(function(t){ t.score = 0; });
+  state.used = {};
+  state.current = null;
+  showScreen('board');
+  renderBoard();
+  renderLeaderboard();
+});
+$('resetBtn').addEventListener('click', function(){
+  stopTimer();
+  state.used = {};
+  state.current = null;
+  state.teams.forEach(function(t){ t.score = 0; });
+  showScreen('setup');
+});
+
+/* ---------- Keyboard shortcuts ---------- */
+document.addEventListener('keydown', function(e){
+  var qActive = $('question').classList.contains('active');
+  if(!qActive) return;
+  if(e.key === ' ' || e.key === 'Enter'){
+    if(!state.revealed){ e.preventDefault(); revealAnswer(); }
+  } else if(e.key === 'Escape'){
+    closeQuestion();
+  } else if(state.revealed){
+    var n = parseInt(e.key,10);
+    if(e.key === '0'){ award(-1); }
+    else if(!isNaN(n) && n >= 1 && n <= state.teams.length){ award(n-1); }
+  }
+});
+
+/* ---------- Answer key ---------- */
+function buildAnswerKey(){
+  var ak = $('answerkey');
+  var html = '<h1>Grace City Christmas Quiz - Host Answer Key</h1>' +
+             '<p class="ak-sub">Print this and keep it at the laptop. Questions and answers in board order.</p>';
+  DATA.forEach(function(cat){
+    html += '<h2>'+cat.name+'</h2><table>';
+    cat.questions.forEach(function(q){
+      html += '<tr><td class="pt">'+q.pts+'</td><td>'+escapeHtml(q.q)+'<br><span class="ans">'+escapeHtml(q.a)+'</span></td></tr>';
+    });
+    html += '</table>';
+  });
+  ak.innerHTML = html;
+}
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* init: build default inputs */
+buildInputs();
+})();
+</script>
+</body>
+</html>
