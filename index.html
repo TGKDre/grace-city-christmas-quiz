@@ -201,6 +201,8 @@ button{font-family:inherit;cursor:pointer;}
 .diff-badge.easy{color:#a8f3c6;border-color:rgba(79,191,130,.6);background:rgba(79,191,130,.12);}
 .diff-badge.medium{color:var(--gold-soft);border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.12);}
 .diff-badge.hard{color:#ffab9c;border-color:rgba(181,42,34,.7);background:rgba(181,42,34,.18);}
+.pc-badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(242,193,78,.65);background:rgba(242,193,78,.14);color:var(--gold-soft);}
+.ti-ref{display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
 .ti-q{font-size:clamp(17px,1.9vw,23px);font-weight:700;line-height:1.35;color:var(--cream);}
 .ti-reveal{margin-top:12px;background:var(--panel3);border:1px solid var(--line);color:var(--gold-soft);font-size:14px;font-weight:700;padding:9px 18px;border-radius:10px;letter-spacing:.03em;}
 .ti-reveal:hover{border-color:var(--gold);}
@@ -223,13 +225,13 @@ button{font-family:inherit;cursor:pointer;}
         <div class="mc-star">&#9733; &#9733;</div>
         <h2>Quiz Show</h2>
         <p>The team board game. Split the room into teams, pick a point tile, reveal the answer, award the points. Leaderboard along the bottom, all the way to a winner.</p>
-        <p class="mc-meta">30 questions &middot; 6 categories &middot; team leaderboard</p>
+        <p class="mc-meta">30 questions &middot; 6 categories &middot; includes Pastor Chris</p>
       </button>
       <button class="mode-card" id="toTrivia">
         <div class="mc-star">&#9733; &#9733;</div>
         <h2>Trivia List</h2>
         <p>A read-aloud list of Christmas trivia, grouped by difficulty. Tap a question to reveal its answer. Good for a rapid-fire round or a pick-a-number game.</p>
-        <p class="mc-meta">36 questions &middot; easy, medium, hard &middot; reveal answers</p>
+        <p class="mc-meta">70 questions &middot; easy, medium, hard &middot; includes Pastor Chris</p>
       </button>
     </div>
   </div>
@@ -327,6 +329,7 @@ button{font-family:inherit;cursor:pointer;}
         <button class="chip" data-f="easy">Easy</button>
         <button class="chip" data-f="medium">Medium</button>
         <button class="chip" data-f="hard">Hard</button>
+        <button class="chip" data-f="pc">Pastor Chris</button>
       </div>
     </div>
     <div class="trivia-tools">
@@ -380,20 +383,21 @@ var QUIZ = [
     { pts:400, q:"What guided the Magi to Jesus?", a:"A star, the Star of Bethlehem." },
     { pts:500, q:"Which king tried to kill the infant Jesus, prompting the flight to Egypt?", a:"King Herod the Great." }
   ]},
-  { name:"Around the World", questions:[
-    { pts:100, q:"In Mexico, what nine-night tradition reenacts Mary and Joseph's search for lodging?", a:"Las Posadas." },
-    { pts:200, q:"In the Philippines, nine dawn masses before Christmas are called what?", a:"Simbang Gabi." },
-    { pts:300, q:"Many Orthodox Christians celebrate Christmas on what date, following the Julian calendar?", a:"January 7." },
-    { pts:400, q:"In Ethiopia, what is the Christmas festival called, celebrated on January 7?", a:"Gena (Genna)." },
-    { pts:500, q:"'The Twelve Days of Christmas' run from Christmas Day to which feast?", a:"Epiphany (Twelfth Night, January 5-6)." }
+  { name:"Pastor Chris on Christmas", questions:[
+    { pts:100, q:"According to Pastor Chris Oyakhilome, what does the 'C' in CHRISTMAS stand for?", a:"'Christ has come!' From Pastor Chris's CHRISTMAS acrostic." },
+    { pts:200, q:"Pastor Chris teaches that Jesus was not born to become a King; He was born what?", a:"Born King (Matthew 2:2)." },
+    { pts:300, q:"Pastor Chris says December 25 is not a celebration day in Heaven. What is the celebration day in Heaven?", a:"The day when Jesus is born in the heart of a person (when someone receives Him)." },
+    { pts:400, q:"Pastor Chris calls the actual meaning of Christmas 'the celebration of' what?", a:"Christ in you, the hope of glory (Colossians 1:27)." },
+    { pts:500, q:"Pastor Chris teaches that the birth of Christ was a precursor to the manifestation of what?", a:"The Kingdom of God. He calls it the birth of a Kingdom." }
   ]}
 ];
 
 /* ================= TRIVIA LIST DATA ================= */
 var TRIVIA = [
-  /* EASY */
+  /* ===== EASY ===== */
   { d:"easy", q:"In which town was Jesus born?", a:"Bethlehem." },
   { d:"easy", q:"Who was Jesus' mother?", a:"Mary." },
+  { d:"easy", q:"Who was Jesus' earthly father?", a:"Joseph." },
   { d:"easy", q:"What did the wise men follow to find Jesus?", a:"A star." },
   { d:"easy", q:"What were the three gifts the wise men brought?", a:"Gold, frankincense and myrrh." },
   { d:"easy", q:"What was baby Jesus laid in?", a:"A manger, a feeding trough for animals." },
@@ -404,8 +408,17 @@ var TRIVIA = [
   { d:"easy", q:"What do we call the season of waiting before Christmas?", a:"Advent." },
   { d:"easy", q:"What plant with red berries is a traditional Christmas decoration?", a:"Holly." },
   { d:"easy", q:"Who were the first people the angels told about Jesus' birth?", a:"Shepherds." },
+  { d:"easy", q:"What did the angels say when they appeared to the shepherds?", a:"'Glory to God in the highest, and on earth peace, good will toward men' (Luke 2:14)." },
+  { d:"easy", q:"What sign did the angel give the shepherds to find Jesus?", a:"A baby wrapped in swaddling cloths and lying in a manger (Luke 2:12)." },
+  { d:"easy", q:"To which town did Mary and Joseph travel for the census?", a:"Bethlehem." },
+  { d:"easy", q:"Which Gospel tells of the Magi visiting Jesus?", a:"Matthew." },
+  { d:"easy", q:"Which Gospel tells of the shepherds at the birth?", a:"Luke." },
+  { d:"easy", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"In Pastor Chris's CHRISTMAS acrostic, what does the 'C' stand for?", a:"'Christ has come!'" },
+  { d:"easy", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"In the CHRISTMAS acrostic, what does the 'H' stand for?", a:"Hope." },
+  { d:"easy", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"Pastor Chris's acrostic ends, 'You are the ___ for the season.'", a:"Reason. ('You are the reason for the season!')" },
+  { d:"easy", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Celebrate the Lord Jesus' (Dec 25).", q:"Pastor Chris says, never be ashamed to celebrate Christ at Christmas; do not remove ___ from Christmas.", a:"Christ." },
 
-  /* MEDIUM */
+  /* ===== MEDIUM ===== */
   { d:"medium", q:"How many wise men does the Bible say came to Jesus?", a:"It does not say. The number is not given; tradition says three because of the three gifts." },
   { d:"medium", q:"Which prophet foretold that the Messiah would be born in Bethlehem?", a:"Micah (Micah 5:2)." },
   { d:"medium", q:"What does the 'X' in 'Xmas' stand for?", a:"Christ. The X is the Greek letter Chi, the first letter of Christos (Christ)." },
@@ -418,8 +431,21 @@ var TRIVIA = [
   { d:"medium", q:"What is the nine-night Mexican tradition that reenacts Mary and Joseph's search for lodging?", a:"Las Posadas." },
   { d:"medium", q:"What is the Ethiopian Christmas festival called, celebrated on January 7?", a:"Gena (Genna)." },
   { d:"medium", q:"What was Joseph's trade?", a:"A carpenter." },
+  { d:"medium", q:"Who was Mary's cousin, the mother of John the Baptist?", a:"Elizabeth (Luke 1)." },
+  { d:"medium", q:"In a dream, what did the angel of the Lord tell Joseph about Mary's child?", a:"That the child was conceived of the Holy Spirit, and Joseph should take Mary as his wife, because the child would save His people from their sins (Matthew 1:20-21)." },
+  { d:"medium", q:"Why did King Herod ask the Magi to report back to him after finding the child?", a:"So he could go and kill the child. He wanted to destroy the newborn King (Matthew 2:8, 16)." },
+  { d:"medium", q:"What did the Magi do when the star stopped over the place where the child was?", a:"They rejoiced, entered the house, bowed down and worshiped Him, then offered their gifts (Matthew 2:10-11)." },
+  { d:"medium", q:"What was the first thing the angel said to the shepherds?", a:"'Do not be afraid, for I bring you good tidings of great joy which shall be to all people' (Luke 2:10)." },
+  { d:"medium", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"In Pastor Chris's CHRISTMAS acrostic, what does the 'R' stand for?", a:"Righteousness." },
+  { d:"medium", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"In the CHRISTMAS acrostic, what does the 'T' stand for?", a:"'Tell the untold that Christ has come.'" },
+  { d:"medium", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"In the CHRISTMAS acrostic, what does the 'M' stand for?", a:"'Ministry', taking our place as ministers of reconciliation." },
+  { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'The Birth of a Kingdom' (Matthew 2:2).", q:"Pastor Chris teaches that Jesus was not born to become a King; He was born what?", a:"Born King (Matthew 2:2)." },
+  { d:"medium", src:"pc", ref:"Pastor Chris, Christmas Eve Service (2020).", q:"Pastor Chris says December 25 is not a celebration day in Heaven. What is the celebration day in Heaven?", a:"The day when Jesus is born in the heart of a person (when someone receives Him)." },
+  { d:"medium", src:"pc", ref:"Pastor Chris, Christmas Eve Service.", q:"Pastor Chris says Christ should not only be born in Bethlehem, he should be born where?", a:"In your heart." },
+  { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Celebrate the Lord Jesus' (Dec 25).", q:"Pastor Chris says December 25 was not the actual date of Jesus' birth. What does he say matters most?", a:"That a day was appointed to commemorate His birth; we should still celebrate Christ and not remove Him from Christmas." },
+  { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'It's About the Word of God' (Dec 24, John 1:14).", q:"Pastor Chris says Christmas is about the Word of God, because the One whose birth we celebrate is the Word made what?", a:"Flesh (John 1:14)." },
 
-  /* HARD */
+  /* ===== HARD ===== */
   { d:"hard", q:"Which prophet wrote 'Out of Egypt I called my son'?", a:"Hosea (Hosea 11:1)." },
   { d:"hard", q:"'Joy to the World' by Isaac Watts is based mainly on which psalm?", a:"Psalm 98 (with Psalm 96)." },
   { d:"hard", q:"Who wrote the words to 'Hark! The Herald Angels Sing'?", a:"Charles Wesley." },
@@ -427,11 +453,22 @@ var TRIVIA = [
   { d:"hard", q:"Which two Gospels contain no account of Jesus' birth?", a:"Mark and John." },
   { d:"hard", q:"Who were the parents of John the Baptist?", a:"Elizabeth his mother and Zechariah his father." },
   { d:"hard", q:"What does the name 'Jesus' mean?", a:"'The Lord saves' (God is salvation)." },
-  { d:"hard", q:"In which Gospel do we find the visit of the Magi?", a:"Matthew." },
   { d:"hard", q:"Which elderly man at the temple blessed the infant Jesus and said he had seen the Lord's salvation?", a:"Simeon (Luke 2:25-32)." },
   { d:"hard", q:"Which prophetess at the temple gave thanks and spoke of the child to all who awaited redemption?", a:"Anna (Luke 2:36-38)." },
   { d:"hard", q:"Which Old Testament figure spoke of 'a star that shall come out of Jacob'?", a:"Balaam (Numbers 24:17)." },
-  { d:"hard", q:"Which carol's tune was composed by Felix Mendelssohn?", a:"'Hark! The Herald Angels Sing.'" }
+  { d:"hard", q:"Which carol's tune was composed by Felix Mendelssohn?", a:"'Hark! The Herald Angels Sing.'" },
+  { d:"hard", q:"Who was governor of Syria when the census that brought Mary and Joseph to Bethlehem was taken?", a:"Quirinius (Luke 2:2)." },
+  { d:"hard", q:"Which prophet said the Messiah would be born of a virgin?", a:"Isaiah (Isaiah 7:14)." },
+  { d:"hard", q:"What offering did Mary and Joseph bring for the purification after Jesus' birth (Luke 2:24)?", a:"A pair of turtledoves, or two young pigeons." },
+  { d:"hard", q:"In the Philippines, what are the nine dawn masses before Christmas called?", a:"Simbang Gabi." },
+  { d:"hard", q:"Many Orthodox Christians celebrate Christmas on what date, following the Julian calendar?", a:"January 7." },
+  { d:"hard", q:"'The Twelve Days of Christmas' run from Christmas Day to which feast?", a:"Epiphany (Twelfth Night, January 5-6)." },
+  { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'The Birth of a Kingdom' (Dec 22).", q:"Pastor Chris says the birth of Christ was a precursor to the manifestation of what?", a:"The Kingdom of God. He calls Christmas the birth of a Kingdom." },
+  { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Christmas: The Celebration of Christ in You' (Colossians 1:27).", q:"Pastor Chris says the actual meaning of Christmas is the celebration of what?", a:"Christ in you, the hope of glory (Colossians 1:27)." },
+  { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Fellowship With the Godhead' (1 John 1:3).", q:"Pastor Chris calls fellowship with the Father, the Son, and the Holy Spirit the true essence of what?", a:"Christmas (1 John 1:3)." },
+  { d:"hard", src:"pc", ref:"Pastor Chris Oyakhilome, 'The Meaning of Christmas' (CHRISTMAS acrostic).", q:"In Pastor Chris's CHRISTMAS acrostic, what does the final 'S' stand for?", a:"Sonship." },
+  { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'It's About the Word of God' (John 1:14).", q:"Pastor Chris says the baby laid in the manger was not an ordinary child but who?", a:"The living Word of God (John 1:14)." },
+  { d:"hard", src:"pc", ref:"Pastor Chris, 'Christmas and the Endless Era of Glory' (Dec 25, 2025).", q:"Pastor Chris describes Christmas as the beginning of an endless era of what?", a:"Glory." }
 ];
 
 /* ================= SNOW ================= */
@@ -707,18 +744,28 @@ function renderTrivia(filter){
   list.innerHTML = '';
   var shown = 0;
   TRIVIA.forEach(function(item){
-    if(filter !== 'all' && item.d !== filter) return;
+    if(filter === 'pc'){ if(item.src !== 'pc') return; }
+    else if(filter !== 'all' && item.d !== filter) return;
     shown++;
     var card = document.createElement('div');
     card.className = 'trivia-item';
+    var top = '<div class="ti-top"><span class="diff-badge '+item.d+'">'+item.d+'</span>';
+    if(item.src === 'pc') top += '<span class="pc-badge">Pastor Chris</span>';
+    top += '</div>';
     card.innerHTML =
-      '<div class="ti-top"><span class="diff-badge '+item.d+'">'+item.d+'</span></div>' +
+      top +
       '<div class="ti-q"></div>' +
       '<button class="ti-reveal">Reveal answer</button>' +
       '<div class="ti-a"></div>';
     card.querySelector('.ti-q').textContent = item.q;
     var ans = card.querySelector('.ti-a');
     ans.textContent = item.a;
+    if(item.ref){
+      var ref = document.createElement('span');
+      ref.className = 'ti-ref';
+      ref.textContent = 'Source: ' + item.ref;
+      ans.appendChild(ref);
+    }
     var btn = card.querySelector('.ti-reveal');
     if(revealAll){
       ans.classList.add('show');
