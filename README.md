@@ -4,8 +4,8 @@ A self-contained, whole-church Christmas game built for a Grace City midweek Chr
 
 ## Two modes
 
-**Quiz Show** - a team board game. 6 categories, 5 questions each, 30 questions total, with a team leaderboard.
-**Trivia List** - a read-aloud list of 63 questions grouped by difficulty (easy, medium, hard), with tap-to-reveal answers. Includes a **Pastor Chris** filter for questions drawn from Pastor Chris Oyakhilome's Christmas teachings.
+**Quiz Show** - a team board game. 5 categories, 5 questions each, 25 questions total, with a team leaderboard.
+**Trivia List** - a read-aloud list of 50 questions grouped by difficulty (easy, medium, hard), with tap-to-reveal answers. Includes a **Pastor Chris** filter for questions drawn from Pastor Chris Oyakhilome's Christmas teachings.
 
 ## How to run the Quiz Show
 
@@ -26,8 +26,8 @@ Choose **Trivia List** on the home screen. Filter by All, Easy, Medium, or Hard.
 
 ## What is in it
 
-- Quiz Show: The Nativity, Prophecies Fulfilled, Carols & Hymns, Traditions & Symbols, Wise Men & Shepherds, Pastor Chris on Christmas.
-- Trivia List: 63 questions (19 easy, 22 medium, 22 hard); 11 are tagged Pastor Chris.
+- Quiz Show: The Nativity, Prophecies Fulfilled, Carols & Hymns, Wise Men & Shepherds, Pastor Chris on Christmas.
+- Trivia List: 50 questions (19 easy, 16 medium, 15 hard); 5 are tagged Pastor Chris.
 - Bible-based answers plus well-known Christian Christmas traditions.
 - Pastor Chris Oyakhilome source notes on the tagged questions (Rhapsody of Realities and Christmas Eve messages).
 

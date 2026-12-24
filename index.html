@@ -121,7 +121,7 @@ button{font-family:inherit;cursor:pointer;}
 .mini-btns{display:flex;gap:8px;}
 .mini-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:9px;}
 .mini-btn:hover{border-color:var(--gold);color:var(--cream);}
-.grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto repeat(5,1fr);gap:10px;min-height:0;}
+.grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto repeat(5,1fr);gap:10px;min-height:0;}
 .cat-head{
   display:flex;align-items:center;justify-content:center;text-align:center;
   background:linear-gradient(180deg,#9c2119,var(--red-deep));
@@ -214,7 +214,7 @@ button{font-family:inherit;cursor:pointer;}
 @media (orientation:portrait) and (max-width:900px){
   #board{padding:12px 12px 12px;gap:8px;}
   .grid{
-    grid-template-columns:repeat(6,minmax(132px,1fr));
+    grid-template-columns:repeat(5,minmax(132px,1fr));
     overflow-x:auto;
     overflow-y:hidden;
     -webkit-overflow-scrolling:touch;
@@ -243,13 +243,13 @@ button{font-family:inherit;cursor:pointer;}
         <div class="mc-star">&#9733; &#9733;</div>
         <h2>Quiz Show</h2>
         <p>The team board game. Split the room into teams, pick a point tile, reveal the answer, award the points. Leaderboard along the bottom, all the way to a winner.</p>
-        <p class="mc-meta">30 questions &middot; 6 categories &middot; includes Pastor Chris</p>
+        <p class="mc-meta">25 questions &middot; 5 categories &middot; includes Pastor Chris</p>
       </button>
       <button class="mode-card" id="toTrivia">
         <div class="mc-star">&#9733; &#9733;</div>
         <h2>Trivia List</h2>
         <p>A read-aloud list of Christmas trivia, grouped by difficulty. Tap a question to reveal its answer. Good for a rapid-fire round or a pick-a-number game.</p>
-        <p class="mc-meta">63 questions &middot; easy, medium, hard &middot; includes Pastor Chris</p>
+        <p class="mc-meta">50 questions &middot; easy, medium, hard &middot; includes Pastor Chris</p>
       </button>
     </div>
   </div>
@@ -299,7 +299,7 @@ button{font-family:inherit;cursor:pointer;}
       <button class="mini-btn" id="boardHome">Home</button>
     </div>
   </div>
-  <div class="mobile-hint">Swipe the board sideways to see all 6 categories</div>
+  <div class="mobile-hint">Swipe the board sideways to see all 5 categories</div>
   <div class="grid" id="grid"></div>
   <div class="leaderboard" id="leaderboard"></div>
 </section>
@@ -369,38 +369,31 @@ var $ = function(id){ return document.getElementById(id); };
 var QUIZ = [
   { name:"The Nativity", questions:[
     { pts:100, q:"In which town was Jesus born?", a:"Bethlehem." },
-    { pts:200, q:"Which angel told Mary she would have a son?", a:"The angel Gabriel (Luke 1)." },
-    { pts:300, q:"Why was baby Jesus laid in a manger?", a:"There was no room for them in the inn (Luke 2:7)." },
-    { pts:400, q:"Who were the first people the angels told about Jesus' birth?", a:"Shepherds keeping watch over their flock (Luke 2:8-20)." },
-    { pts:500, q:"What name, meaning 'God with us', did Isaiah and the angel say the child would be called?", a:"Immanuel (Emmanuel). Matthew 1:23." }
+    { pts:200, q:"Who was Jesus' mother?", a:"Mary." },
+    { pts:300, q:"What was baby Jesus laid in?", a:"A manger, a feeding trough for animals." },
+    { pts:400, q:"Why was baby Jesus laid in a manger?", a:"Because there was no room for them in the inn (Luke 2:7)." },
+    { pts:500, q:"Which two people at the temple recognized the infant Jesus as the Messiah when His parents presented Him?", a:"Simeon and Anna (Luke 2:25-38)." }
   ]},
   { name:"Prophecies Fulfilled", questions:[
-    { pts:100, q:"Which prophet foretold that the Messiah would be born in Bethlehem?", a:"Micah (Micah 5:2)." },
-    { pts:200, q:"Isaiah 7:14 says a virgin will conceive and call her son by what name?", a:"Immanuel, meaning 'God with us'." },
+    { pts:100, q:"Isaiah 7:14 says a virgin will conceive and bear a son called by what name?", a:"Immanuel, meaning 'God with us'." },
+    { pts:200, q:"Which prophet foretold that the Messiah would be born in Bethlehem?", a:"Micah (Micah 5:2)." },
     { pts:300, q:"Isaiah 9:6 calls the child 'Wonderful Counselor, Mighty God, Everlasting Father' and what?", a:"Prince of Peace." },
     { pts:400, q:"Which prophet wrote 'Out of Egypt I called my son'?", a:"Hosea (Hosea 11:1)." },
     { pts:500, q:"Which prophet spoke of a voice crying in the wilderness, 'Prepare the way of the Lord'?", a:"Isaiah (Isaiah 40:3)." }
   ]},
   { name:"Carols & Hymns", questions:[
     { pts:100, q:"Which carol begins 'Silent night, holy night'?", a:"Silent Night." },
-    { pts:200, q:"In 'O Come, O Come, Emmanuel', what does 'Emmanuel' mean?", a:"God with us." },
-    { pts:300, q:"Which carol tells of a king bearing gifts of gold, frankincense and myrrh?", a:"We Three Kings." },
-    { pts:400, q:"Who wrote the words to 'Hark! The Herald Angels Sing'?", a:"Charles Wesley." },
-    { pts:500, q:"'Joy to the World' by Isaac Watts is based mostly on which psalm?", a:"Psalm 98 (with Psalm 96)." }
-  ]},
-  { name:"Traditions & Symbols", questions:[
-    { pts:100, q:"What does the 'X' in 'Xmas' actually represent?", a:"The Greek letter Chi, the first letter of 'Christ'. Xmas still means Christ-mass." },
-    { pts:200, q:"Which real historical figure is behind the legend of Santa Claus?", a:"St. Nicholas, the bishop of Myra." },
-    { pts:300, q:"Which saint is credited with popularizing the nativity (manger) scene in 1223?", a:"St. Francis of Assisi." },
-    { pts:400, q:"What is the four-week season of waiting and preparation before Christmas called?", a:"Advent." },
-    { pts:500, q:"Epiphany, which commemorates the visit of the Magi, falls on what date?", a:"January 6." }
+    { pts:200, q:"Which carol tells of a king bearing gifts of gold, frankincense and myrrh?", a:"We Three Kings." },
+    { pts:300, q:"Who wrote the words to 'Hark! The Herald Angels Sing'?", a:"Charles Wesley." },
+    { pts:400, q:"'Joy to the World' by Isaac Watts is based mainly on which psalm?", a:"Psalm 98 (with Psalm 96)." },
+    { pts:500, q:"Who composed the tune to 'Silent Night'?", a:"Franz Gruber." }
   ]},
   { name:"Wise Men & Shepherds", questions:[
     { pts:100, q:"What three gifts did the Magi bring to Jesus?", a:"Gold, frankincense and myrrh." },
-    { pts:200, q:"How many wise men does the Bible say came?", a:"It does not say. The number is not given; tradition says three because of the three gifts." },
+    { pts:200, q:"What guided the Magi to Jesus?", a:"A star, the Star of Bethlehem." },
     { pts:300, q:"From where did the Magi come?", a:"From the east (Matthew 2:1)." },
-    { pts:400, q:"What guided the Magi to Jesus?", a:"A star, the Star of Bethlehem." },
-    { pts:500, q:"Which king tried to kill the infant Jesus, prompting the flight to Egypt?", a:"King Herod the Great." }
+    { pts:400, q:"How many wise men does the Bible say came?", a:"It does not say. The number is not given; tradition says three because of the three gifts." },
+    { pts:500, q:"Which Old Testament figure spoke of 'a star that shall come out of Jacob'?", a:"Balaam (Numbers 24:17)." }
   ]},
   { name:"Pastor Chris on Christmas", questions:[
     { pts:100, q:"Pastor Chris says, 'Don't remove ___ from Christmas.'", a:"Christ." },
@@ -414,73 +407,60 @@ var QUIZ = [
 /* ================= TRIVIA LIST DATA ================= */
 var TRIVIA = [
   /* ===== EASY ===== */
-  { d:"easy", q:"In which town was Jesus born?", a:"Bethlehem." },
-  { d:"easy", q:"Who was Jesus' mother?", a:"Mary." },
   { d:"easy", q:"Who was Jesus' earthly father?", a:"Joseph." },
-  { d:"easy", q:"What did the wise men follow to find Jesus?", a:"A star." },
-  { d:"easy", q:"What were the three gifts the wise men brought?", a:"Gold, frankincense and myrrh." },
-  { d:"easy", q:"What was baby Jesus laid in?", a:"A manger, a feeding trough for animals." },
   { d:"easy", q:"Which angel told Mary she would give birth to Jesus?", a:"The angel Gabriel." },
-  { d:"easy", q:"What name, meaning 'God with us', was the child to be called?", a:"Emmanuel (Immanuel)." },
-  { d:"easy", q:"What is the day before Christmas called?", a:"Christmas Eve." },
-  { d:"easy", q:"On what date is Christmas celebrated?", a:"December 25." },
-  { d:"easy", q:"What do we call the season of waiting before Christmas?", a:"Advent." },
-  { d:"easy", q:"What plant with red berries is a traditional Christmas decoration?", a:"Holly." },
-  { d:"easy", q:"Who were the first people the angels told about Jesus' birth?", a:"Shepherds." },
-  { d:"easy", q:"What did the angels say when they appeared to the shepherds?", a:"'Glory to God in the highest, and on earth peace, good will toward men' (Luke 2:14)." },
-  { d:"easy", q:"What sign did the angel give the shepherds to find Jesus?", a:"A baby wrapped in swaddling cloths and lying in a manger (Luke 2:12)." },
-  { d:"easy", q:"To which town did Mary and Joseph travel for the census?", a:"Bethlehem." },
   { d:"easy", q:"Which Gospel tells of the Magi visiting Jesus?", a:"Matthew." },
   { d:"easy", q:"Which Gospel tells of the shepherds at the birth?", a:"Luke." },
-  { d:"easy", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Celebrate the Lord Jesus' (Dec 25).", q:"Pastor Chris says, never be ashamed to celebrate Christ at Christmas; do not remove ___ from Christmas.", a:"Christ." },
+  { d:"easy", q:"Who were the first people the angels told about Jesus' birth?", a:"Shepherds." },
+  { d:"easy", q:"On what date is Christmas celebrated?", a:"December 25." },
+  { d:"easy", q:"What plant with red berries is a traditional Christmas decoration?", a:"Holly." },
+  { d:"easy", q:"What is the traditional Christmas flower with red petals?", a:"Poinsettia." },
+  { d:"easy", q:"What was Joseph's trade?", a:"A carpenter." },
+  { d:"easy", q:"What is the name of the town where Jesus grew up?", a:"Nazareth." },
+  { d:"easy", q:"Who was the mother of John the Baptist?", a:"Elizabeth." },
+  { d:"easy", q:"What did the angels say when they appeared to the shepherds?", a:"'Glory to God in the highest, and on earth peace, good will toward men.'" },
+  { d:"easy", q:"What sign did the angel give the shepherds to find Jesus?", a:"A baby wrapped in swaddling cloths and lying in a manger (Luke 2:12)." },
+  { d:"easy", q:"In which town was Jesus presented at the temple?", a:"Jerusalem." },
+  { d:"easy", q:"What did the angel tell Joseph to name the baby?", a:"Jesus." },
+  { d:"easy", q:"What are the wise men who visited Jesus also called?", a:"The Magi." },
+  { d:"easy", q:"What is the traditional Christmas decoration made of evergreens shaped in a circle?", a:"Wreath." },
+  { d:"easy", q:"What were the shepherds doing when the angels appeared to them?", a:"Keeping watch over their flock by night (Luke 2:8)." },
+  { d:"easy", q:"What does the word 'Gospel' mean?", a:"Good news." },
 
   /* ===== MEDIUM ===== */
-  { d:"medium", q:"How many wise men does the Bible say came to Jesus?", a:"It does not say. The number is not given; tradition says three because of the three gifts." },
-  { d:"medium", q:"Which prophet foretold that the Messiah would be born in Bethlehem?", a:"Micah (Micah 5:2)." },
-  { d:"medium", q:"What does the 'X' in 'Xmas' stand for?", a:"Christ. The X is the Greek letter Chi, the first letter of Christos (Christ)." },
-  { d:"medium", q:"Which real bishop is the legend of Santa Claus based on?", a:"St. Nicholas, the bishop of Myra." },
-  { d:"medium", q:"Which saint is credited with popularizing the nativity scene in 1223?", a:"St. Francis of Assisi." },
   { d:"medium", q:"Which king ordered the killing of the infant boys in Bethlehem?", a:"King Herod the Great." },
-  { d:"medium", q:"What does Epiphany commemorate, and on what date?", a:"The visit of the Magi, on January 6." },
-  { d:"medium", q:"Who wrote the words to 'Silent Night' in Austria in 1818?", a:"Joseph Mohr. The music was by Franz Gruber." },
-  { d:"medium", q:"Which two Gospels tell the story of Jesus' birth?", a:"Matthew and Luke." },
+  { d:"medium", q:"On what date is Epiphany celebrated?", a:"January 6." },
+  { d:"medium", q:"Who wrote the words to 'Silent Night' in Austria in 1818?", a:"Joseph Mohr." },
   { d:"medium", q:"What is the nine-night Mexican tradition that reenacts Mary and Joseph's search for lodging?", a:"Las Posadas." },
   { d:"medium", q:"What is the Ethiopian Christmas festival called, celebrated on January 7?", a:"Gena (Genna)." },
-  { d:"medium", q:"What was Joseph's trade?", a:"A carpenter." },
-  { d:"medium", q:"Who was Mary's cousin, the mother of John the Baptist?", a:"Elizabeth (Luke 1)." },
   { d:"medium", q:"In a dream, what did the angel of the Lord tell Joseph about Mary's child?", a:"That the child was conceived of the Holy Spirit, and Joseph should take Mary as his wife, because the child would save His people from their sins (Matthew 1:20-21)." },
   { d:"medium", q:"Why did King Herod ask the Magi to report back to him after finding the child?", a:"So he could go and kill the child. He wanted to destroy the newborn King (Matthew 2:8, 16)." },
   { d:"medium", q:"What did the Magi do when the star stopped over the place where the child was?", a:"They rejoiced, entered the house, bowed down and worshiped Him, then offered their gifts (Matthew 2:10-11)." },
   { d:"medium", q:"What was the first thing the angel said to the shepherds?", a:"'Do not be afraid, for I bring you good tidings of great joy which shall be to all people' (Luke 2:10)." },
-  { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'The Birth of a Kingdom' (Matthew 2:2).", q:"Pastor Chris teaches that Jesus was not born to become a King; He was born what?", a:"Born King (Matthew 2:2)." },
-  { d:"medium", src:"pc", ref:"Pastor Chris, Christmas Eve Service (2020).", q:"Pastor Chris says December 25 is not a celebration day in Heaven. What is the celebration day in Heaven?", a:"The day when Jesus is born in the heart of a person (when someone receives Him)." },
-  { d:"medium", src:"pc", ref:"Pastor Chris, Christmas Eve Service.", q:"Pastor Chris says Christ should not only be born in Bethlehem, he should be born where?", a:"In your heart." },
   { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Celebrate the Lord Jesus' (Dec 25).", q:"Pastor Chris says December 25 was not the actual date of Jesus' birth. What does he say matters most?", a:"That a day was appointed to commemorate His birth; we should still celebrate Christ and not remove Him from Christmas." },
-  { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'It's About the Word of God' (Dec 24, John 1:14).", q:"Pastor Chris says Christmas is about the Word of God, because the One whose birth we celebrate is the Word made what?", a:"Flesh (John 1:14)." },
+  { d:"medium", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'It's About the Word of God' (John 1:14).", q:"Pastor Chris says Christmas is about the Word of God, because the One whose birth we celebrate is the Word made what?", a:"Flesh (John 1:14)." },
+  { d:"medium", q:"What does the name 'Jesus' mean?", a:"'The Lord saves' (God is salvation)." },
+  { d:"medium", q:"What was the name of John the Baptist's father?", a:"Zechariah." },
+  { d:"medium", q:"To which country did Joseph take Mary and Jesus to escape King Herod?", a:"Egypt." },
+  { d:"medium", q:"What is the name of the angel who appeared to the shepherds?", a:"The Bible does not give his name; he is called an angel of the Lord (Luke 2:9)." },
+  { d:"medium", q:"What does the word 'Advent' mean?", a:"Coming, or arrival." },
 
   /* ===== HARD ===== */
-  { d:"hard", q:"Which prophet wrote 'Out of Egypt I called my son'?", a:"Hosea (Hosea 11:1)." },
-  { d:"hard", q:"'Joy to the World' by Isaac Watts is based mainly on which psalm?", a:"Psalm 98 (with Psalm 96)." },
-  { d:"hard", q:"Who wrote the words to 'Hark! The Herald Angels Sing'?", a:"Charles Wesley." },
   { d:"hard", q:"Which Roman emperor decreed the census that brought Mary and Joseph to Bethlehem?", a:"Caesar Augustus (Luke 2:1)." },
   { d:"hard", q:"Which two Gospels contain no account of Jesus' birth?", a:"Mark and John." },
-  { d:"hard", q:"Who were the parents of John the Baptist?", a:"Elizabeth his mother and Zechariah his father." },
-  { d:"hard", q:"What does the name 'Jesus' mean?", a:"'The Lord saves' (God is salvation)." },
-  { d:"hard", q:"Which elderly man at the temple blessed the infant Jesus and said he had seen the Lord's salvation?", a:"Simeon (Luke 2:25-32)." },
-  { d:"hard", q:"Which prophetess at the temple gave thanks and spoke of the child to all who awaited redemption?", a:"Anna (Luke 2:36-38)." },
-  { d:"hard", q:"Which Old Testament figure spoke of 'a star that shall come out of Jacob'?", a:"Balaam (Numbers 24:17)." },
-  { d:"hard", q:"Which carol's tune was composed by Felix Mendelssohn?", a:"'Hark! The Herald Angels Sing.'" },
   { d:"hard", q:"Who was governor of Syria when the census that brought Mary and Joseph to Bethlehem was taken?", a:"Quirinius (Luke 2:2)." },
-  { d:"hard", q:"Which prophet said the Messiah would be born of a virgin?", a:"Isaiah (Isaiah 7:14)." },
   { d:"hard", q:"What offering did Mary and Joseph bring for the purification after Jesus' birth (Luke 2:24)?", a:"A pair of turtledoves, or two young pigeons." },
-  { d:"hard", q:"In the Philippines, what are the nine dawn masses before Christmas called?", a:"Simbang Gabi." },
+  { d:"hard", q:"Which carol's tune was composed by Felix Mendelssohn?", a:"'Hark! The Herald Angels Sing.'" },
   { d:"hard", q:"Many Orthodox Christians celebrate Christmas on what date, following the Julian calendar?", a:"January 7." },
-  { d:"hard", q:"'The Twelve Days of Christmas' run from Christmas Day to which feast?", a:"Epiphany (Twelfth Night, January 5-6)." },
-  { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'The Birth of a Kingdom' (Dec 22).", q:"Pastor Chris says the birth of Christ was a precursor to the manifestation of what?", a:"The Kingdom of God. He calls Christmas the birth of a Kingdom." },
-  { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Christmas: The Celebration of Christ in You' (Colossians 1:27).", q:"Pastor Chris says the actual meaning of Christmas is the celebration of what?", a:"Christ in you, the hope of glory (Colossians 1:27)." },
   { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'Fellowship With the Godhead' (1 John 1:3).", q:"Pastor Chris calls fellowship with the Father, the Son, and the Holy Spirit the true essence of what?", a:"Christmas (1 John 1:3)." },
   { d:"hard", src:"pc", ref:"Pastor Chris, Rhapsody of Realities, 'It's About the Word of God' (John 1:14).", q:"Pastor Chris says the baby laid in the manger was not an ordinary child but who?", a:"The living Word of God (John 1:14)." },
-  { d:"hard", src:"pc", ref:"Pastor Chris, 'Christmas and the Endless Era of Glory' (Dec 25, 2025).", q:"Pastor Chris describes Christmas as the beginning of an endless era of what?", a:"Glory." }
+  { d:"hard", src:"pc", ref:"Pastor Chris, 'Christmas and the Endless Era of Glory' (Dec 25, 2025).", q:"Pastor Chris describes Christmas as the beginning of an endless era of what?", a:"Glory." },
+  { d:"hard", q:"According to Matthew, what did the Magi do after being warned in a dream not to return to Herod?", a:"They returned to their own country by another way (Matthew 2:12)." },
+  { d:"hard", q:"In which Old Testament book is the prophecy 'a star shall come out of Jacob'?", a:"Numbers (Numbers 24:17)." },
+  { d:"hard", q:"According to Luke, how many days after His birth was Jesus circumcised?", a:"Eight days (Luke 2:21)." },
+  { d:"hard", q:"By tradition, what were the names of the three Magi?", a:"Caspar, Melchior and Balthazar." },
+  { d:"hard", q:"What did the aged Simeon say when he held the infant Jesus in the temple?", a:"'Lord, now lettest thou thy servant depart in peace' (Luke 2:29)." },
+  { d:"hard", q:"In which Roman province was Bethlehem located?", a:"Judea." }
 ];
 
 /* ================= SNOW ================= */
