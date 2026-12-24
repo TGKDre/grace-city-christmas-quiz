@@ -27,7 +27,7 @@ Choose **Trivia List** on the home screen. Filter by All, Easy, Medium, or Hard.
 ## What is in it
 
 - Quiz Show: The Nativity, Events Around the Birth, Prophecies Fulfilled, Angels & Announcements, Pastor Chris on Christmas.
-- Trivia List: 50 questions (19 easy, 16 medium, 15 hard); 5 are tagged Pastor Chris.
+- Trivia List: 54 questions (19 easy, 19 medium, 16 hard); 9 are tagged Pastor Chris.
 - Bible-based questions and answers throughout.
 - Pastor Chris Oyakhilome source notes on the tagged questions (Rhapsody of Realities and Christmas Eve messages).
 
