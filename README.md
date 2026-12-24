@@ -14,7 +14,7 @@ A self-contained, whole-church Christmas game built for a Grace City midweek Chr
 3. Split the room into 2 to 4 teams by seating section. Pick one spokesperson per team.
 4. Press **Start the Game**.
 5. Click a point tile to show the question, click **Reveal Answer**, then click the team that answered to award the points. Click **No one** if it goes unanswered.
-6. When all 30 tiles are gone, the final scores appear.
+6. When all 25 tiles are gone, the final scores appear.
 
 Project it full screen (F11). If the answer timer is off, the game moves at the host's pace.
 

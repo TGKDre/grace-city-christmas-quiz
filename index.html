@@ -276,7 +276,7 @@ button{font-family:inherit;cursor:pointer;}
     </div>
 
     <div class="row-opts">
-      <label class="toggle"><input type="checkbox" id="timerToggle" checked> 30-second answer timer</label>
+      <label class="toggle"><input type="checkbox" id="timerToggle" checked> 15-second answer timer</label>
     </div>
 
     <div class="setup-actions">
@@ -310,7 +310,7 @@ button{font-family:inherit;cursor:pointer;}
     <div class="q-head">
       <span class="q-cat" id="qCat">Category</span>
       <span class="q-points" id="qPoints">100</span>
-      <span class="q-timer" id="qTimer">30</span>
+      <span class="q-timer" id="qTimer">15</span>
     </div>
     <div class="q-text" id="qText">Question appears here.</div>
     <div class="q-answer" id="qAnswer">Answer</div>
@@ -494,7 +494,7 @@ var state = {
   used: {},
   current: null,
   timerOn: true,
-  timeLeft: 30,
+  timeLeft: 15,
   timerId: null,
   revealed: false
 };
@@ -611,13 +611,13 @@ function openQuestion(ci, qi){
 function startTimer(){
   stopTimer();
   if(!state.timerOn){ $('qTimer').textContent = ''; return; }
-  state.timeLeft = 30;
+  state.timeLeft = 15;
   $('qTimer').textContent = state.timeLeft;
   $('qTimer').classList.remove('low');
   state.timerId = setInterval(function(){
     state.timeLeft--;
     $('qTimer').textContent = state.timeLeft;
-    if(state.timeLeft <= 10) $('qTimer').classList.add('low');
+    if(state.timeLeft <= 5) $('qTimer').classList.add('low');
     if(state.timeLeft <= 0){ stopTimer(); }
   }, 1000);
 }
